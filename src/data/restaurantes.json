@@ -62,9 +62,9 @@
     "precio": 2,
     "precioNota": "Platos principales en torno a 12 €",
     "horario": {
-      "lun": [["13:00", "17:00"], ["20:00", "00:00"]], "mar": [["13:00", "16:00"], ["19:00", "00:00"]], "mie": [["13:00", "16:00"], ["19:00", "00:00"]],
-      "jue": [["13:00", "00:00"]], "vie": [["13:00", "01:00"]], "sab": [["13:00", "01:00"]],
-      "dom": [["13:00", "00:00"]]
+      "lun": [["13:30", "17:00"]], "mar": [["13:00", "16:00"], ["19:00", "00:00"]], "mie": [["13:00", "16:00"], ["19:00", "00:00"]],
+      "jue": [["13:00", "01:00"]], "vie": [["13:30", "01:00"]], "sab": [["13:30", "01:30"]],
+      "dom": [["13:30", "17:00"]]
     },
     "resumen": "Taberna de ambiente rockero con media carta vegana y la otra media omnívora. Raxo y zorza veganos, tortilla, gyozas y burrito masala, además de una colección de salsas picantes. Admite perros.",
     "destacados": ["Raxo con patatas", "Tortilla vegana", "Salsas picantes"],
