@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Medidor from './Medidor.vue';
 import Mapa from './Mapa.vue';
 import EstadoAhora from './EstadoAhora.vue';
+import Compartir from './Compartir.vue';
 import { etiquetaCocina, raizIdioma, textos, type Idioma } from '../i18n';
 import { formatearTelefono, fuenteTransporte } from '../lib/datos';
 import { DIAS, esTienda } from '../lib/etiquetas';
@@ -26,6 +27,8 @@ const hoyIso = new Date().toISOString().slice(0, 10);
 const cierres = (r.cierres ?? []).filter((c) => c.hasta >= hoyIso);
 const porRevisar = mesesDesde(r.verificado) > CONFIG.mesesParaRevisar;
 const correccion = CONFIG.web3formsClave ? `${raiz}correcciones/?local=${r.id}` : null;
+const urlFicha = new URL(Astro.url.pathname, Astro.site).href;
+const textoCompartir = t.compartir.texto(r.nombre, t.dietas[r.dieta].nombre, lugar);
 const destino = encodeURIComponent(`${r.nombre}, ${r.direccion}`);
 const rutaBus = `https://www.google.com/maps/dir/?api=1&destination=${destino}&travelmode=transit`;
 const DIA_SCHEMA = { lun: 'Monday', mar: 'Tuesday', mie: 'Wednesday', jue: 'Thursday', vie: 'Friday', sab: 'Saturday', dom: 'Sunday' } as const;
@@ -85,6 +88,7 @@ const datosEstructurados = {
       {r.web && <a class="boton" href={r.web} rel="noopener" target="_blank">{t.ficha.web}</a>}
       {r.carta && r.carta !== r.web && <a class="boton" href={r.carta} rel="noopener" target="_blank">{t.ficha.verCarta}</a>}
       <a class="boton" href={r.enlaceMaps} rel="noopener" target="_blank">{t.ficha.abrirMaps}</a>
+      <Compartir client:idle url={urlFicha} titulo={r.nombre} texto={textoCompartir} idioma={idioma} />
     </div>
 
     <div class="rejilla">

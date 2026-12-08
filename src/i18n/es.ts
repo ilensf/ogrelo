@@ -189,6 +189,14 @@ export const es = {
     porRevisar: 'Hace tiempo de eso: llama antes de ir.',
     corregir: '¿Algo está mal o ha cambiado? Avísanos',
   },
+  compartir: {
+    boton: 'Compartir',
+    copiar: 'Copiar enlace',
+    copiado: 'Enlace copiado',
+    copiarAMano: 'Copia este enlace:',
+    correo: 'Correo',
+    texto: (nombre: string, dieta: string, lugar: string) => `${nombre}: ${dieta.toLowerCase()} ${lugar}`,
+  },
   correcciones: {
     titulo: '¿Algo está mal? | O Grelo',
     descripcion: 'Avísanos si un horario, un teléfono o un plato ha cambiado, o si falta un sitio en la guía.',

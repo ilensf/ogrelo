@@ -208,6 +208,14 @@ export const gl: Textos = {
     porRevisar: 'Xa hai tempo diso: chama antes de ir.',
     corregir: 'Algún dato está mal ou cambiou? Avísanos',
   },
+  compartir: {
+    boton: 'Compartir',
+    copiar: 'Copiar ligazón',
+    copiado: 'Ligazón copiada',
+    copiarAMano: 'Copia esta ligazón:',
+    correo: 'Correo',
+    texto: (nombre, dieta, lugar) => `${nombre}: ${dieta.toLowerCase()} ${lugar}`,
+  },
   correcciones: {
     titulo: 'Hai algo mal? | O Grelo',
     descripcion: 'Avísanos se cambiou un horario, un teléfono ou un prato, ou se falta un sitio na guía.',
