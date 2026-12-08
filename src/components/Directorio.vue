@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Mapa from './Mapa.vue';
+import Desplegable from './Desplegable.vue';
 import type { PuntoMapa } from './Mapa.vue';
 import { etiquetaCocina, textos, type Idioma } from '../i18n';
 import { DIETAS, SERVICIOS, esTienda } from '../lib/etiquetas';
@@ -86,6 +87,24 @@ const cocinas = computed(() =>
   [...new Set(lista.value.flatMap((r) => r.cocina))].sort((a, b) =>
     etiquetaCocina(t, a).localeCompare(etiquetaCocina(t, b), props.idioma),
   ),
+);
+
+// Opciones de los desplegables
+const opcionesBarrio = computed(() => [
+  { valor: '', etiqueta: t.directorio.todosBarrios },
+  ...barrios.value.map(([valor, etiqueta]) => ({ valor, etiqueta })),
+]);
+const opcionesCocina = computed(() => [
+  { valor: '', etiqueta: t.directorio.cualquiera },
+  ...cocinas.value.map((c) => ({ valor: c, etiqueta: etiquetaCocina(t, c) })),
+]);
+const opcionesPrecio: { valor: 0 | 1 | 2 | 3; etiqueta: string }[] = [
+  { valor: 0, etiqueta: t.directorio.cualquiera },
+  { valor: 1, etiqueta: t.directorio.soloEconomicos },
+  { valor: 2, etiqueta: t.directorio.hastaMedio },
+];
+const opcionesOrden = computed(() =>
+  ORDENES.map((k) => ({ valor: k, etiqueta: t.directorio.orden[k], deshabilitada: k === 'abierto' && !ahora.value })),
 );
 
 const normalizar = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -334,28 +353,9 @@ onBeforeUnmount(() => {
             </button>
           </div>
           <div class="fila-selects">
-            <label v-if="barrios.length > 1">
-              <span>{{ t.directorio.barrio }}</span>
-              <select v-model="barrio">
-                <option value="">{{ t.directorio.todosBarrios }}</option>
-                <option v-for="[id, nombre] in barrios" :key="id" :value="id">{{ nombre }}</option>
-              </select>
-            </label>
-            <label v-if="modo === 'comer'">
-              <span>{{ t.directorio.cocina }}</span>
-              <select v-model="cocina">
-                <option value="">{{ t.directorio.cualquiera }}</option>
-                <option v-for="c in cocinas" :key="c" :value="c">{{ etiquetaCocina(t, c) }}</option>
-              </select>
-            </label>
-            <label v-if="modo === 'comer'">
-              <span>{{ t.directorio.precio }}</span>
-              <select v-model.number="precioMax">
-                <option :value="0">{{ t.directorio.cualquiera }}</option>
-                <option :value="1">{{ t.directorio.soloEconomicos }}</option>
-                <option :value="2">{{ t.directorio.hastaMedio }}</option>
-              </select>
-            </label>
+            <Desplegable v-if="barrios.length > 1" v-model="barrio" :etiqueta="t.directorio.barrio" :opciones="opcionesBarrio" />
+            <Desplegable v-if="modo === 'comer'" v-model="cocina" :etiqueta="t.directorio.cocina" :opciones="opcionesCocina" />
+            <Desplegable v-if="modo === 'comer'" v-model="precioMax" :etiqueta="t.directorio.precio" :opciones="opcionesPrecio" />
           </div>
           <fieldset class="grupo">
             <legend>{{ t.directorio.necesito }}</legend>
@@ -390,12 +390,7 @@ onBeforeUnmount(() => {
             {{ t.directorio.sitios(filtrados.length) }}<template v-if="hayFiltros && filtrados.length !== lista.length"> {{ t.directorio.de }} {{ lista.length }}</template>
             <button v-if="hayFiltros" type="button" class="enlace" @click="limpiar">{{ t.directorio.quitar }}</button>
           </p>
-          <label class="orden">
-            <span class="visualmente-oculto">{{ t.directorio.ordenar }}</span>
-            <select v-model="orden">
-              <option v-for="k in ORDENES" :key="k" :value="k" :disabled="k === 'abierto' && !ahora">{{ t.directorio.orden[k] }}</option>
-            </select>
-          </label>
+          <Desplegable v-model="orden" class="orden" :etiqueta="t.directorio.ordenar" etiqueta-oculta compacto :opciones="opcionesOrden" />
         </div>
         <p v-if="avisoUbicacion" class="aviso-ubicacion" role="status">{{ avisoUbicacion }}</p>
 
@@ -686,8 +681,7 @@ onBeforeUnmount(() => {
   padding: 0;
   margin: 0;
 }
-legend,
-.fila-selects span {
+legend {
   display: block;
   font-size: 0.78rem;
   font-weight: 600;
@@ -703,16 +697,6 @@ legend,
 .fila-selects {
   display: grid;
   gap: 0.75rem;
-}
-select {
-  width: 100%;
-  min-height: 46px;
-  padding: 0.4em 0.9em;
-  font: inherit;
-  color: var(--tinta);
-  background: var(--granito);
-  border: 1.5px solid var(--linea);
-  border-radius: var(--radio-s);
 }
 .enlace {
   padding: 0;
@@ -824,13 +808,6 @@ select {
 }
 .lista-cabecera strong {
   color: var(--tinta);
-}
-.orden select {
-  width: auto;
-  min-height: 36px;
-  padding: 0 0.7em;
-  font-size: 0.9rem;
-  background: transparent;
 }
 .lista {
   flex: 1;
