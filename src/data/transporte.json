@@ -1,6 +1,6 @@
 {
   "_info": "Generado por `npm run data:transporte`. No editar a mano.",
-  "generado": "2026-11-12T21:27:15.057Z",
+  "generado": "2026-12-08T23:21:54.653Z",
   "fuentes": {
     "a-coruna": "GTFS de la Compañía de Tranvías de La Coruña",
     "ourense": "GTFS del bus urbano de Ourense (Avanza)",
@@ -607,7 +607,7 @@
       "paradas": [
         {
           "nombre": "Panadeiras, Museo",
-          "distancia": 135,
+          "distancia": 131,
           "lineas": [
             "4",
             "5",
@@ -619,7 +619,7 @@
         },
         {
           "nombre": "Pza. de España",
-          "distancia": 215,
+          "distancia": 162,
           "lineas": [
             "4",
             "6",
@@ -628,25 +628,15 @@
           ]
         },
         {
-          "nombre": "Av.Mariña,T.Rosalía",
-          "distancia": 224,
+          "nombre": "Baltasar Pardal",
+          "distancia": 184,
           "lineas": [
-            "1",
-            "1A",
-            "2",
-            "2A",
             "3A",
-            "17",
-            "23",
-            "23A"
+            "17"
           ]
         }
       ],
       "lineas": [
-        "1",
-        "1A",
-        "2",
-        "2A",
         "3A",
         "4",
         "5",
@@ -655,8 +645,6 @@
         "7",
         "11",
         "17",
-        "23",
-        "23A",
         "BUH"
       ]
     },
@@ -713,7 +701,7 @@
       "paradas": [
         {
           "nombre": "Av. de Bos Aires",
-          "distancia": 66,
+          "distancia": 45,
           "lineas": [
             "3",
             "3A",
@@ -723,7 +711,7 @@
         },
         {
           "nombre": "Av. de Fisterra, 44",
-          "distancia": 238,
+          "distancia": 246,
           "lineas": [
             "6",
             "6A",
@@ -732,7 +720,7 @@
         },
         {
           "nombre": "Av. de Fisterra, 31",
-          "distancia": 251,
+          "distancia": 261,
           "lineas": [
             "6",
             "6A",
@@ -1188,28 +1176,28 @@
     "lamizan-ourense": {
       "paradas": [
         {
-          "nombre": "AVDA PORTUGAL Nº100",
-          "distancia": 56,
+          "nombre": "AVDA PORTUGAL Nº117",
+          "distancia": 13,
           "lineas": [
             "21"
           ]
         },
         {
-          "nombre": "NICOMEDES PASTOR DIAZ",
-          "distancia": 149,
-          "lineas": [
-            "10",
-            "C17"
-          ]
-        },
-        {
           "nombre": "MARCELO MACIAS Nº 3",
-          "distancia": 155,
+          "distancia": 218,
           "lineas": [
             "7",
             "10",
             "21",
             "C17"
+          ]
+        },
+        {
+          "nombre": "RUA DO POLVORIN",
+          "distancia": 263,
+          "lineas": [
+            "21",
+            "27"
           ]
         }
       ],
@@ -1217,6 +1205,7 @@
         "7",
         "10",
         "21",
+        "27",
         "C17"
       ]
     },
@@ -1224,117 +1213,14 @@
       "paradas": [
         {
           "nombre": "BEDOYA",
-          "distancia": 104,
+          "distancia": 63,
           "lineas": [
             "5"
-          ]
-        },
-        {
-          "nombre": "PRAZA DO FERRO",
-          "distancia": 213,
-          "lineas": [
-            "19"
-          ]
-        },
-        {
-          "nombre": "AVDA. HABANA Nº 87",
-          "distancia": 256,
-          "lineas": [
-            "18",
-            "C17"
-          ]
-        }
-      ],
-      "lineas": [
-        "5",
-        "18",
-        "19",
-        "C17"
-      ]
-    },
-    "tea-nature-ourense": {
-      "paradas": [
-        {
-          "nombre": "BEDOYA",
-          "distancia": 104,
-          "lineas": [
-            "5"
-          ]
-        },
-        {
-          "nombre": "PRAZA DO FERRO",
-          "distancia": 213,
-          "lineas": [
-            "19"
-          ]
-        },
-        {
-          "nombre": "AVDA. HABANA Nº 87",
-          "distancia": 256,
-          "lineas": [
-            "18",
-            "C17"
-          ]
-        }
-      ],
-      "lineas": [
-        "5",
-        "18",
-        "19",
-        "C17"
-      ]
-    },
-    "portovello-ourense": {
-      "paradas": [
-        {
-          "nombre": "PRAZA DO FERRO",
-          "distancia": 93,
-          "lineas": [
-            "19"
-          ]
-        },
-        {
-          "nombre": "AVDA. BOS AIRES Nº 30",
-          "distancia": 222,
-          "lineas": [
-            "5"
-          ]
-        },
-        {
-          "nombre": "NUÑO DE OUSENDE Nº 1",
-          "distancia": 293,
-          "lineas": [
-            "18"
-          ]
-        }
-      ],
-      "lineas": [
-        "5",
-        "18",
-        "19"
-      ]
-    },
-    "comecaminos-ourense": {
-      "paradas": [
-        {
-          "nombre": "BEDOYA",
-          "distancia": 81,
-          "lineas": [
-            "5"
-          ]
-        },
-        {
-          "nombre": "AVDA. HABANA Nº 69",
-          "distancia": 136,
-          "lineas": [
-            "5",
-            "18",
-            "C17"
           ]
         },
         {
           "nombre": "PARQUE SAN LAZARO",
-          "distancia": 179,
+          "distancia": 214,
           "lineas": [
             "1",
             "2",
@@ -1409,26 +1295,155 @@
         "ESP"
       ]
     },
-    "sakura-ourense": {
+    "tea-nature-ourense": {
       "paradas": [
         {
           "nombre": "BEDOYA",
-          "distancia": 104,
+          "distancia": 84,
           "lineas": [
             "5"
           ]
         },
         {
+          "nombre": "AVDA. HABANA Nº 69",
+          "distancia": 158,
+          "lineas": [
+            "5",
+            "18",
+            "C17"
+          ]
+        },
+        {
+          "nombre": "PARQUE SAN LAZARO",
+          "distancia": 168,
+          "lineas": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6A",
+            "6B",
+            "7",
+            "9",
+            "10",
+            "11A",
+            "11B",
+            "12",
+            "13A",
+            "13B",
+            "14",
+            "15",
+            "16",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "25A",
+            "25B",
+            "26",
+            "27",
+            "33",
+            "212",
+            "C17",
+            "CDO",
+            "COB",
+            "ESP"
+          ]
+        }
+      ],
+      "lineas": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6A",
+        "6B",
+        "7",
+        "9",
+        "10",
+        "11A",
+        "11B",
+        "12",
+        "13A",
+        "13B",
+        "14",
+        "15",
+        "16",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "25A",
+        "25B",
+        "26",
+        "27",
+        "33",
+        "212",
+        "C17",
+        "CDO",
+        "COB",
+        "ESP"
+      ]
+    },
+    "portovello-ourense": {
+      "paradas": [
+        {
           "nombre": "PRAZA DO FERRO",
-          "distancia": 213,
+          "distancia": 93,
           "lineas": [
             "19"
           ]
         },
         {
-          "nombre": "AVDA. HABANA Nº 87",
-          "distancia": 256,
+          "nombre": "AVDA. BOS AIRES Nº 30",
+          "distancia": 222,
           "lineas": [
+            "5"
+          ]
+        },
+        {
+          "nombre": "NUÑO DE OUSENDE Nº 1",
+          "distancia": 293,
+          "lineas": [
+            "18"
+          ]
+        }
+      ],
+      "lineas": [
+        "5",
+        "18",
+        "19"
+      ]
+    },
+    "comecaminos-ourense": {
+      "paradas": [
+        {
+          "nombre": "CELSO EMILIO FERREIRO-CENTRO  SAUDE",
+          "distancia": 48,
+          "lineas": [
+            "18"
+          ]
+        },
+        {
+          "nombre": "CARDENAL QUEVEDO-DIVINA PASTORA",
+          "distancia": 87,
+          "lineas": [
+            "10",
+            "20",
+            "21",
+            "27"
+          ]
+        },
+        {
+          "nombre": "AVDA. HABANA Nº 69",
+          "distancia": 93,
+          "lineas": [
+            "5",
             "18",
             "C17"
           ]
@@ -1436,8 +1451,57 @@
       ],
       "lineas": [
         "5",
+        "10",
         "18",
-        "19",
+        "20",
+        "21",
+        "27",
+        "C17"
+      ]
+    },
+    "sakura-ourense": {
+      "paradas": [
+        {
+          "nombre": "AVDA. HABANA Nº 69",
+          "distancia": 56,
+          "lineas": [
+            "5",
+            "18",
+            "C17"
+          ]
+        },
+        {
+          "nombre": "CARDENAL QUEVEDO-DIVINA PASTORA",
+          "distancia": 93,
+          "lineas": [
+            "10",
+            "20",
+            "21",
+            "27"
+          ]
+        },
+        {
+          "nombre": "ALFONSO R. CASTELAO",
+          "distancia": 222,
+          "lineas": [
+            "9",
+            "10",
+            "18",
+            "20",
+            "21",
+            "27",
+            "C17"
+          ]
+        }
+      ],
+      "lineas": [
+        "5",
+        "9",
+        "10",
+        "18",
+        "20",
+        "21",
+        "27",
         "C17"
       ]
     },
@@ -1445,14 +1509,14 @@
       "paradas": [
         {
           "nombre": "PRAZA DO FERRO",
-          "distancia": 65,
+          "distancia": 96,
           "lineas": [
             "19"
           ]
         },
         {
           "nombre": "ALAMEDA",
-          "distancia": 236,
+          "distancia": 227,
           "lineas": [
             "1",
             "2",
@@ -1489,7 +1553,7 @@
         },
         {
           "nombre": "AVDA. BOS AIRES Nº 30",
-          "distancia": 353,
+          "distancia": 376,
           "lineas": [
             "5"
           ]
@@ -1534,8 +1598,8 @@
     "todo-bio-ourense": {
       "paradas": [
         {
-          "nombre": "PROGRESO",
-          "distancia": 115,
+          "nombre": "ALAMEDA",
+          "distancia": 160,
           "lineas": [
             "1",
             "2",
@@ -1571,18 +1635,18 @@
           ]
         },
         {
-          "nombre": "ERVEDELO Nº 1",
-          "distancia": 189,
+          "nombre": "PRAZA MAIOR",
+          "distancia": 334,
           "lineas": [
-            "5",
-            "21"
+            "19"
           ]
         },
         {
-          "nombre": "PRAZA DO FERRO",
-          "distancia": 349,
+          "nombre": "ERVEDELO Nº 1",
+          "distancia": 341,
           "lineas": [
-            "19"
+            "5",
+            "21"
           ]
         }
       ],
@@ -2143,7 +2207,9 @@
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
+            "6",
             "7",
             "12B",
             "14",
@@ -2152,7 +2218,10 @@
             "18A",
             "18B",
             "18H",
+            "24",
+            "29",
             "C1",
+            "H2",
             "PSA4"
           ]
         },
@@ -2162,16 +2231,22 @@
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
+            "6",
             "7",
+            "10",
             "11",
             "12B",
             "14",
+            "15A",
             "16",
             "17",
             "18A",
             "18B",
             "18H",
+            "29",
+            "H2",
             "N1"
           ]
         },
@@ -2183,9 +2258,13 @@
             "4C",
             "5A",
             "9B",
+            "10",
             "11",
+            "15A",
             "15B",
             "15C",
+            "16",
+            "23",
             "24",
             "28",
             "A",
@@ -2199,11 +2278,14 @@
         "4C",
         "5A",
         "5B",
+        "6",
         "7",
         "9B",
+        "10",
         "11",
         "12B",
         "14",
+        "15A",
         "15B",
         "15C",
         "16",
@@ -2211,10 +2293,13 @@
         "18A",
         "18B",
         "18H",
+        "23",
         "24",
         "28",
+        "29",
         "A",
         "C1",
+        "H2",
         "N1",
         "N4",
         "PSA4"
@@ -2226,16 +2311,19 @@
           "nombre": "Praza de Compostela (fronte 35)",
           "distancia": 102,
           "lineas": [
+            "4A",
             "5A",
             "5B",
             "6",
             "9B",
             "10",
             "11",
+            "15A",
             "15B",
             "15C",
             "28",
             "A",
+            "C3d",
             "C3i",
             "H1",
             "N1",
@@ -2243,81 +2331,66 @@
           ]
         },
         {
-          "nombre": "Praza de Compostela  2",
-          "distancia": 111,
+          "nombre": "Rúa do Marqués de Valladares (fronte 19)",
+          "distancia": 132,
           "lineas": [
             "5A",
+            "5B",
             "9B",
             "10",
+            "15A",
             "15B",
             "15C",
+            "23",
             "28",
             "A",
             "C1",
             "C3d",
+            "C3i",
+            "H2",
             "N4"
           ]
         },
         {
-          "nombre": "Praza de Compostela",
-          "distancia": 200,
+          "nombre": "Estación Marítima",
+          "distancia": 223,
           "lineas": [
-            "5A",
-            "5B",
-            "6",
-            "9B",
-            "10",
-            "11",
-            "15B",
-            "15C",
-            "24",
-            "28",
-            "A",
-            "C3i",
-            "H1",
-            "N1",
-            "N4"
+            "TUR"
           ]
         }
       ],
       "lineas": [
+        "4A",
         "5A",
         "5B",
         "6",
         "9B",
         "10",
         "11",
+        "15A",
         "15B",
         "15C",
-        "24",
+        "23",
         "28",
         "A",
         "C1",
         "C3d",
         "C3i",
         "H1",
+        "H2",
         "N1",
-        "N4"
+        "N4",
+        "TUR"
       ]
     },
     "bambu-vigo": {
       "paradas": [
         {
           "nombre": "Avda. de García Barbón  43",
-          "distancia": 47,
+          "distancia": 56,
           "lineas": [
-            "5B",
-            "10",
-            "16",
-            "17",
-            "C3i",
-            "N1"
-          ]
-        },
-        {
-          "nombre": "Avda. de García Barbón  28",
-          "distancia": 80,
-          "lineas": [
+            "4A",
+            "5A",
             "5B",
             "10",
             "16",
@@ -2325,26 +2398,53 @@
             "24",
             "A",
             "C3d",
+            "C3i",
+            "N1"
+          ]
+        },
+        {
+          "nombre": "Avda. de García Barbón  28",
+          "distancia": 90,
+          "lineas": [
+            "5A",
+            "5B",
+            "10",
+            "16",
+            "17",
+            "24",
+            "C3d",
+            "C3i",
             "H2",
             "PSA1"
           ]
         },
         {
           "nombre": "Avda. García Barbón  7",
-          "distancia": 190,
+          "distancia": 180,
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
             "6",
             "7",
             "9B",
             "10",
+            "11",
             "12B",
+            "15A",
+            "15B",
+            "15C",
             "16",
             "17",
+            "18B",
+            "24",
             "28",
+            "29",
+            "A",
+            "C3d",
             "C3i",
+            "H2",
             "N1",
             "N4",
             "PSA4"
@@ -2354,16 +2454,23 @@
       "lineas": [
         "4A",
         "4C",
+        "5A",
         "5B",
         "6",
         "7",
         "9B",
         "10",
+        "11",
         "12B",
+        "15A",
+        "15B",
+        "15C",
         "16",
         "17",
+        "18B",
         "24",
         "28",
+        "29",
         "A",
         "C3d",
         "C3i",
@@ -2383,6 +2490,7 @@
             "5A",
             "5B",
             "13",
+            "A",
             "N4"
           ]
         },
@@ -2392,24 +2500,11 @@
           "lineas": [
             "5A",
             "5B",
-            "13",
-            "15A",
-            "H",
-            "N4",
-            "PSA1",
-            "PSA4",
-            "U1"
-          ]
-        },
-        {
-          "nombre": "Rúa do Limpiño (Rotonda Rúa Teixugueiras)",
-          "distancia": 269,
-          "lineas": [
-            "5A",
-            "5B",
+            "7",
             "13",
             "15A",
             "15B",
+            "15C",
             "H",
             "N4",
             "PSA1",
@@ -2421,9 +2516,12 @@
       "lineas": [
         "5A",
         "5B",
+        "7",
         "13",
         "15A",
         "15B",
+        "15C",
+        "A",
         "H",
         "N4",
         "PSA1",
@@ -2434,10 +2532,10 @@
     "the-hippie-baker-vigo": {
       "paradas": [
         {
-          "nombre": "Rúa de Cánovas del Castillo  28",
-          "distancia": 89,
+          "nombre": "Estación Marítima",
+          "distancia": 74,
           "lineas": [
-            "5A"
+            "TUR"
           ]
         },
         {
@@ -2447,12 +2545,15 @@
             "5A",
             "9B",
             "10",
+            "15A",
             "15B",
             "15C",
+            "23",
             "28",
             "A",
             "C1",
             "C3d",
+            "C3i",
             "N4"
           ]
         },
@@ -2460,16 +2561,19 @@
           "nombre": "Praza de Compostela (fronte 35)",
           "distancia": 126,
           "lineas": [
+            "4A",
             "5A",
             "5B",
             "6",
             "9B",
             "10",
             "11",
+            "15A",
             "15B",
             "15C",
             "28",
             "A",
+            "C3d",
             "C3i",
             "H1",
             "N1",
@@ -2478,14 +2582,17 @@
         }
       ],
       "lineas": [
+        "4A",
         "5A",
         "5B",
         "6",
         "9B",
         "10",
         "11",
+        "15A",
         "15B",
         "15C",
+        "23",
         "28",
         "A",
         "C1",
@@ -2493,31 +2600,32 @@
         "C3i",
         "H1",
         "N1",
-        "N4"
+        "N4",
+        "TUR"
       ]
     },
     "galgala-vigo": {
       "paradas": [
-        {
-          "nombre": "Paseo de Granada S/N",
-          "distancia": 92,
-          "lineas": [
-            "5B"
-          ]
-        },
         {
           "nombre": "Avda. das Camelias s/n ( Praza do Rei)",
           "distancia": 181,
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
+            "6",
             "7",
             "12A",
             "12B",
             "16",
             "17",
+            "18B",
+            "24",
             "27",
+            "29",
+            "C3i",
+            "H2",
             "PSA4"
           ]
         },
@@ -2527,26 +2635,66 @@
           "lineas": [
             "4A",
             "4C",
+            "10",
             "11",
             "12B",
             "17",
             "27",
             "N1"
           ]
+        },
+        {
+          "nombre": "Rúa do Marqués de Valladares (fronte 19)",
+          "distancia": 277,
+          "lineas": [
+            "5A",
+            "5B",
+            "9B",
+            "10",
+            "15A",
+            "15B",
+            "15C",
+            "23",
+            "28",
+            "A",
+            "C1",
+            "C3d",
+            "C3i",
+            "H2",
+            "N4"
+          ]
         }
       ],
       "lineas": [
         "4A",
         "4C",
+        "5A",
         "5B",
+        "6",
         "7",
+        "9B",
+        "10",
         "11",
         "12A",
         "12B",
+        "15A",
+        "15B",
+        "15C",
         "16",
         "17",
+        "18B",
+        "23",
+        "24",
         "27",
+        "28",
+        "29",
+        "A",
+        "C1",
+        "C3d",
+        "C3i",
+        "H2",
         "N1",
+        "N4",
         "PSA4"
       ]
     },
@@ -2558,10 +2706,14 @@
           "lineas": [
             "6",
             "11",
+            "12B",
             "15A",
+            "15C",
             "23",
             "25",
             "28",
+            "A",
+            "C3d",
             "C3i"
           ]
         },
@@ -2577,12 +2729,17 @@
           "distancia": 195,
           "lineas": [
             "6",
+            "12B",
             "15A",
+            "15B",
+            "15C",
             "23",
             "25",
             "27",
             "28",
+            "A",
             "C3d",
+            "C3i",
             "H2",
             "PSA1",
             "U2"
@@ -2592,11 +2749,15 @@
       "lineas": [
         "6",
         "11",
+        "12B",
         "15A",
+        "15B",
+        "15C",
         "23",
         "25",
         "27",
         "28",
+        "A",
         "C3d",
         "C3i",
         "H2",
@@ -2607,36 +2768,44 @@
     "arrecende-vigo": {
       "paradas": [
         {
-          "nombre": "Praza de España (cruce Rúa de Pizarro)",
-          "distancia": 6,
-          "lineas": [
-            "7",
-            "12A",
-            "12B",
-            "14",
-            "16",
-            "18A",
-            "18B",
-            "18H",
-            "A"
-          ]
-        },
-        {
-          "nombre": "Praza de España (cruce Rúa de Fernando Conde)",
-          "distancia": 62,
+          "nombre": "Rúa de Pizarro  16",
+          "distancia": 71,
           "lineas": [
             "6",
-            "13",
-            "14",
-            "18B",
-            "18H",
+            "11",
+            "12B",
+            "15A",
+            "15C",
+            "23",
             "25",
-            "29"
+            "28",
+            "A",
+            "C3d",
+            "C3i"
           ]
         },
         {
-          "nombre": "Rúa de Fernando Conde (cruce Avda. da Gran Vía)",
-          "distancia": 82,
+          "nombre": "Rúa de Pizarro  10",
+          "distancia": 147,
+          "lineas": [
+            "6",
+            "11",
+            "12B",
+            "15A",
+            "15C",
+            "23",
+            "25",
+            "28",
+            "29",
+            "A",
+            "C3d",
+            "C3i",
+            "PSA4"
+          ]
+        },
+        {
+          "nombre": "Rúa de Venezuela  60",
+          "distancia": 152,
           "lineas": [
             "27"
           ]
@@ -2644,19 +2813,19 @@
       ],
       "lineas": [
         "6",
-        "7",
-        "12A",
+        "11",
         "12B",
-        "13",
-        "14",
-        "16",
-        "18A",
-        "18B",
-        "18H",
+        "15A",
+        "15C",
+        "23",
         "25",
         "27",
+        "28",
         "29",
-        "A"
+        "A",
+        "C3d",
+        "C3i",
+        "PSA4"
       ]
     },
     "lume-de-carozo-vigo": {
@@ -2665,16 +2834,19 @@
           "nombre": "Praza de Compostela (fronte 35)",
           "distancia": 127,
           "lineas": [
+            "4A",
             "5A",
             "5B",
             "6",
             "9B",
             "10",
             "11",
+            "15A",
             "15B",
             "15C",
             "28",
             "A",
+            "C3d",
             "C3i",
             "H1",
             "N1",
@@ -2682,53 +2854,44 @@
           ]
         },
         {
-          "nombre": "Praza de Compostela  2",
-          "distancia": 160,
+          "nombre": "Rúa de Cánovas del Castillo  18",
+          "distancia": 174,
           "lineas": [
             "5A",
             "9B",
             "10",
+            "15A",
             "15B",
             "15C",
+            "23",
             "28",
             "A",
             "C1",
             "C3d",
+            "C3i",
             "N4"
           ]
         },
         {
-          "nombre": "Praza de Compostela",
-          "distancia": 249,
+          "nombre": "Estación Marítima",
+          "distancia": 175,
           "lineas": [
-            "5A",
-            "5B",
-            "6",
-            "9B",
-            "10",
-            "11",
-            "15B",
-            "15C",
-            "24",
-            "28",
-            "A",
-            "C3i",
-            "H1",
-            "N1",
-            "N4"
+            "TUR"
           ]
         }
       ],
       "lineas": [
+        "4A",
         "5A",
         "5B",
         "6",
         "9B",
         "10",
         "11",
+        "15A",
         "15B",
         "15C",
-        "24",
+        "23",
         "28",
         "A",
         "C1",
@@ -2736,7 +2899,8 @@
         "C3i",
         "H1",
         "N1",
-        "N4"
+        "N4",
+        "TUR"
       ]
     },
     "pizzeria-carlos-vigo": {
@@ -2747,12 +2911,17 @@
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
             "10",
             "12A",
             "13",
             "15A",
+            "15B",
+            "15C",
+            "A",
             "C3d",
+            "C3i",
             "PSA1",
             "PSA4"
           ]
@@ -2763,10 +2932,13 @@
           "lineas": [
             "4A",
             "4C",
+            "7",
             "10",
             "11",
             "12A",
             "15A",
+            "15C",
+            "C3d",
             "C3i",
             "N1",
             "U1"
@@ -2784,13 +2956,18 @@
       "lineas": [
         "4A",
         "4C",
+        "5A",
         "5B",
+        "7",
         "10",
         "11",
         "12A",
         "13",
         "15A",
+        "15B",
+        "15C",
         "23",
+        "A",
         "C3d",
         "C3i",
         "N1",
@@ -2815,10 +2992,14 @@
           "lineas": [
             "6",
             "11",
+            "12B",
             "15A",
+            "15C",
             "23",
             "25",
             "28",
+            "A",
+            "C3d",
             "C3i"
           ]
         },
@@ -2828,16 +3009,22 @@
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
+            "6",
             "7",
+            "10",
             "11",
             "12B",
             "14",
+            "15A",
             "16",
             "17",
             "18A",
             "18B",
             "18H",
+            "29",
+            "H2",
             "N1"
           ]
         }
@@ -2845,13 +3032,16 @@
       "lineas": [
         "4A",
         "4C",
+        "5A",
         "5B",
         "6",
         "7",
+        "10",
         "11",
         "12B",
         "14",
         "15A",
+        "15C",
         "16",
         "17",
         "18A",
@@ -2861,7 +3051,11 @@
         "25",
         "27",
         "28",
+        "29",
+        "A",
+        "C3d",
         "C3i",
+        "H2",
         "N1"
       ]
     },
@@ -2871,13 +3065,17 @@
           "nombre": "Avda. da Gran Vía  185",
           "distancia": 71,
           "lineas": [
+            "6",
             "7",
             "11",
             "13",
             "15A",
+            "15C",
             "16",
             "23",
             "29",
+            "A",
+            "C3d",
             "C3i",
             "H2"
           ]
@@ -2886,11 +3084,16 @@
           "nombre": "Avda. da Gran Vía  176",
           "distancia": 150,
           "lineas": [
+            "12B",
             "13",
             "15A",
+            "15B",
+            "15C",
             "23",
             "29",
+            "A",
             "C3d",
+            "C3i",
             "H2",
             "PSA1",
             "U2"
@@ -2905,13 +3108,18 @@
         }
       ],
       "lineas": [
+        "6",
         "7",
         "11",
+        "12B",
         "13",
         "15A",
+        "15B",
+        "15C",
         "16",
         "23",
         "29",
+        "A",
         "C1",
         "C3d",
         "C3i",
@@ -2923,33 +3131,27 @@
     "la-urbana-vigo": {
       "paradas": [
         {
-          "nombre": "Avda. de García Barbón  43",
-          "distancia": 125,
+          "nombre": "Avda. de García Barbón  28",
+          "distancia": 116,
           "lineas": [
+            "5A",
             "5B",
             "10",
             "16",
             "17",
-            "C3i",
-            "N1"
-          ]
-        },
-        {
-          "nombre": "Avda. de García Barbón  18",
-          "distancia": 147,
-          "lineas": [
-            "5B",
-            "10",
-            "17",
+            "24",
             "C3d",
+            "C3i",
             "H2",
             "PSA1"
           ]
         },
         {
-          "nombre": "Avda. de García Barbón  28",
-          "distancia": 153,
+          "nombre": "Avda. de García Barbón  43",
+          "distancia": 119,
           "lineas": [
+            "4A",
+            "5A",
             "5B",
             "10",
             "16",
@@ -2957,13 +3159,28 @@
             "24",
             "A",
             "C3d",
-            "H2",
-            "PSA1"
+            "C3i",
+            "N1"
+          ]
+        },
+        {
+          "nombre": "Estación Ferrocarril Guixar",
+          "distancia": 259,
+          "lineas": [
+            "5A",
+            "5B",
+            "9B",
+            "16",
+            "24",
+            "A"
           ]
         }
       ],
       "lineas": [
+        "4A",
+        "5A",
         "5B",
+        "9B",
         "10",
         "16",
         "17",
@@ -2984,33 +3201,26 @@
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
+            "6",
             "7",
             "12B",
             "16",
             "17",
-            "PSA4"
-          ]
-        },
-        {
-          "nombre": "Rúa de Policarpo Sanz  40",
-          "distancia": 65,
-          "lineas": [
-            "5A",
-            "9B",
-            "15B",
-            "15C",
+            "18B",
+            "18H",
             "24",
-            "28",
-            "A",
-            "C1",
-            "N4"
+            "29",
+            "H2",
+            "PSA4"
           ]
         },
         {
           "nombre": "GARCÍA BARBÓN NO ACTIVA",
           "distancia": 77,
           "lineas": [
+            "9B",
             "14",
             "18A",
             "18B",
@@ -3019,6 +3229,38 @@
             "A",
             "PSA1"
           ]
+        },
+        {
+          "nombre": "Avda. García Barbón  7",
+          "distancia": 86,
+          "lineas": [
+            "4A",
+            "4C",
+            "5A",
+            "5B",
+            "6",
+            "7",
+            "9B",
+            "10",
+            "11",
+            "12B",
+            "15A",
+            "15B",
+            "15C",
+            "16",
+            "17",
+            "18B",
+            "24",
+            "28",
+            "29",
+            "A",
+            "C3d",
+            "C3i",
+            "H2",
+            "N1",
+            "N4",
+            "PSA4"
+          ]
         }
       ],
       "lineas": [
@@ -3026,10 +3268,14 @@
         "4C",
         "5A",
         "5B",
+        "6",
         "7",
         "9B",
+        "10",
+        "11",
         "12B",
         "14",
+        "15A",
         "15B",
         "15C",
         "16",
@@ -3039,8 +3285,12 @@
         "18H",
         "24",
         "28",
+        "29",
         "A",
-        "C1",
+        "C3d",
+        "C3i",
+        "H2",
+        "N1",
         "N4",
         "PSA1",
         "PSA4"
@@ -3052,10 +3302,15 @@
           "nombre": "Avda. de García Barbón  43",
           "distancia": 83,
           "lineas": [
+            "4A",
+            "5A",
             "5B",
             "10",
             "16",
             "17",
+            "24",
+            "A",
+            "C3d",
             "C3i",
             "N1"
           ]
@@ -3064,13 +3319,14 @@
           "nombre": "Avda. de García Barbón  28",
           "distancia": 93,
           "lineas": [
+            "5A",
             "5B",
             "10",
             "16",
             "17",
             "24",
-            "A",
             "C3d",
+            "C3i",
             "H2",
             "PSA1"
           ]
@@ -3081,16 +3337,27 @@
           "lineas": [
             "4A",
             "4C",
+            "5A",
             "5B",
             "6",
             "7",
             "9B",
             "10",
+            "11",
             "12B",
+            "15A",
+            "15B",
+            "15C",
             "16",
             "17",
+            "18B",
+            "24",
             "28",
+            "29",
+            "A",
+            "C3d",
             "C3i",
+            "H2",
             "N1",
             "N4",
             "PSA4"
@@ -3100,16 +3367,23 @@
       "lineas": [
         "4A",
         "4C",
+        "5A",
         "5B",
         "6",
         "7",
         "9B",
         "10",
+        "11",
         "12B",
+        "15A",
+        "15B",
+        "15C",
         "16",
         "17",
+        "18B",
         "24",
         "28",
+        "29",
         "A",
         "C3d",
         "C3i",
@@ -3126,13 +3400,14 @@
           "nombre": "Avda. de García Barbón  60",
           "distancia": 207,
           "lineas": [
+            "5A",
             "5B",
             "10",
             "16",
             "17",
             "24",
-            "A",
             "C3d",
+            "C3i",
             "H2",
             "PSA1"
           ]
@@ -3141,9 +3416,12 @@
           "nombre": "Avda. de García Barbón  87",
           "distancia": 260,
           "lineas": [
+            "4A",
+            "5A",
             "5B",
             "10",
             "17",
+            "C3d",
             "C3i",
             "N1"
           ]
@@ -3155,9 +3433,12 @@
             "4A",
             "4C",
             "5A",
+            "5B",
             "6",
             "9B",
+            "10",
             "11",
+            "15A",
             "15B",
             "15C",
             "24",
@@ -3177,6 +3458,7 @@
         "9B",
         "10",
         "11",
+        "15A",
         "15B",
         "15C",
         "16",
@@ -3292,6 +3574,104 @@
         "24",
         "BUH",
         "UDC"
+      ]
+    },
+    "la-pepita-ourense": {
+      "paradas": [
+        {
+          "nombre": "AVDA. HABANA Nº 69",
+          "distancia": 62,
+          "lineas": [
+            "5",
+            "18",
+            "C17"
+          ]
+        },
+        {
+          "nombre": "CARDENAL QUEVEDO-DIVINA PASTORA",
+          "distancia": 101,
+          "lineas": [
+            "10",
+            "20",
+            "21",
+            "27"
+          ]
+        },
+        {
+          "nombre": "PARQUE SAN LAZARO",
+          "distancia": 203,
+          "lineas": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6A",
+            "6B",
+            "7",
+            "9",
+            "10",
+            "11A",
+            "11B",
+            "12",
+            "13A",
+            "13B",
+            "14",
+            "15",
+            "16",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "25A",
+            "25B",
+            "26",
+            "27",
+            "33",
+            "212",
+            "C17",
+            "CDO",
+            "COB",
+            "ESP"
+          ]
+        }
+      ],
+      "lineas": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6A",
+        "6B",
+        "7",
+        "9",
+        "10",
+        "11A",
+        "11B",
+        "12",
+        "13A",
+        "13B",
+        "14",
+        "15",
+        "16",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "25A",
+        "25B",
+        "26",
+        "27",
+        "33",
+        "212",
+        "C17",
+        "CDO",
+        "COB",
+        "ESP"
       ]
     }
   }
