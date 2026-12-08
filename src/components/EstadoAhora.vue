@@ -1,30 +1,25 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
-import { textos, type Idioma } from '../i18n';
-import { ahoraLocal, estadoAhora } from '../lib/horario';
-import type { Dia, Franja } from '../lib/tipos';
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import type { Idioma } from '../i18n';
+import { ahoraLocal, describirEstado, estadoAhora } from '../lib/horario';
+import type { Cierre, Dia, Franja } from '../lib/tipos';
 
-const props = defineProps<{ horario: Partial<Record<Dia, Franja[]>>; idioma: Idioma }>();
-const t = textos(props.idioma);
+const props = defineProps<{ horario: Partial<Record<Dia, Franja[]>>; idioma: Idioma; cierres?: Cierre[] }>();
 const ahora = ref<Date | null>(null);
+let reloj: ReturnType<typeof setInterval> | undefined;
+
 onMounted(() => {
   ahora.value = new Date();
+  reloj = setInterval(() => (ahora.value = new Date()), 60_000);
   // Marca el día de hoy en la tabla de horario que pinta la página
   const hoy = ahoraLocal(ahora.value).dia;
   document.querySelector(`[data-dia="${hoy}"]`)?.classList.add('hoy');
 });
+onBeforeUnmount(() => clearInterval(reloj));
 
-const texto = computed(() => {
-  if (!ahora.value) return '';
-  const e = estadoAhora(props.horario, ahora.value);
-  if (e.abierto) return t.horario.abiertoAhora(e.cierra);
-  if (!e.abre || !e.diaAbre) return t.sinHorario;
-  const hoy = ahoraLocal(ahora.value).dia;
-  return e.diaAbre === hoy
-    ? t.horario.cerradoAhoraHoy(e.abre)
-    : t.horario.cerradoAhoraDia(t.dias[e.diaAbre].toLowerCase(), e.abre);
-});
-const abierto = computed(() => !!ahora.value && estadoAhora(props.horario, ahora.value).abierto);
+const estado = computed(() => (ahora.value ? estadoAhora(props.horario, ahora.value, props.cierres) : null));
+const texto = computed(() => (estado.value && ahora.value ? describirEstado(estado.value, props.idioma, ahora.value, true) : ''));
+const abierto = computed(() => !!estado.value?.abierto);
 </script>
 
 <template>

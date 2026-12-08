@@ -6,7 +6,8 @@ import EstadoAhora from './EstadoAhora.vue';
 import { etiquetaCocina, raizIdioma, textos, type Idioma } from '../i18n';
 import { formatearTelefono, fuenteTransporte } from '../lib/datos';
 import { DIAS, esTienda } from '../lib/etiquetas';
-import { formatearFranjas } from '../lib/horario';
+import { fechaLarga, formatearFranjas, mesLargo, mesesDesde } from '../lib/horario';
+import { CONFIG } from '../config';
 import type { RestauranteVista } from '../lib/tipos';
 
 interface Props {
@@ -20,6 +21,11 @@ const lugar = t.enLugar(r.ciudadNombre);
 const tienda = esTienda(r.dieta);
 const fuenteBus = fuenteTransporte(r.ciudad, idioma);
 const tieneHorario = Object.keys(r.horario).length > 0;
+// Cierres que no han terminado en el momento de compilar
+const hoyIso = new Date().toISOString().slice(0, 10);
+const cierres = (r.cierres ?? []).filter((c) => c.hasta >= hoyIso);
+const porRevisar = mesesDesde(r.verificado) > CONFIG.mesesParaRevisar;
+const correccion = CONFIG.web3formsClave ? `${raiz}correcciones/?local=${r.id}` : null;
 const destino = encodeURIComponent(`${r.nombre}, ${r.direccion}`);
 const rutaBus = `https://www.google.com/maps/dir/?api=1&destination=${destino}&travelmode=transit`;
 const DIA_SCHEMA = { lun: 'Monday', mar: 'Tuesday', mie: 'Wednesday', jue: 'Thursday', vie: 'Friday', sab: 'Saturday', dom: 'Sunday' } as const;
@@ -65,7 +71,7 @@ const datosEstructurados = {
       <p class="meta">
         {r.cocina.map((c) => etiquetaCocina(t, c)).join(', ')}. {[r.barrioNombre, r.ciudadNombre].filter(Boolean).join(', ')}. {r.precio && <>{t.precios[r.precio]} ({'€'.repeat(r.precio)}).</>}
       </p>
-      <EstadoAhora client:load horario={r.horario} idioma={idioma} />
+      <EstadoAhora client:load horario={r.horario} idioma={idioma} cierres={r.cierres} />
     </header>
 
     <div class="acciones">
@@ -107,7 +113,7 @@ const datosEstructurados = {
               <tbody>
                 {DIAS.map((d) => (
                   <tr data-dia={d}>
-                    <th scope="row">{t.dias[d]}</th>
+                    <th scope="row" data-hoy={` (${t.ficha.hoy})`}>{t.dias[d]}</th>
                     <td>{formatearFranjas(r.horario[d], t)}</td>
                   </tr>
                 ))}
@@ -116,6 +122,13 @@ const datosEstructurados = {
           ) : (
             <p class="tenue">{t.sinHorario}.</p>
           )
+        }
+        {
+          cierres.map((c) => (
+            <p class="aviso-cierre">
+              {t.ficha.cierre(fechaLarga(c.desde, idioma), fechaLarga(c.hasta, idioma), c.motivo ? t.motivosCierre[c.motivo] : null)}
+            </p>
+          ))
         }
       </section>
 
@@ -222,10 +235,33 @@ const datosEstructurados = {
         }
       </section>
     </div>
+
+    <footer class="ficha-pie">
+      <p class:list={{ 'por-revisar': porRevisar }}>
+        {r.borrador ? t.ficha.verificadoBorrador(mesLargo(r.verificado, idioma)) : t.ficha.verificado(mesLargo(r.verificado, idioma))}
+        {porRevisar && ` ${t.ficha.porRevisar}`}
+      </p>
+      {correccion && <p><a href={correccion}>{t.ficha.corregir}</a></p>}
+    </footer>
   </div>
 </Base>
 
 <style>
+  .aviso-cierre {
+    font-weight: 600;
+    color: var(--xesta);
+  }
+  .ficha-pie {
+    margin: 1.5rem 0 2.5rem;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.9rem;
+    color: var(--tinta-suave);
+  }
+  .por-revisar {
+    font-weight: 600;
+    color: var(--xesta);
+  }
   .ficha {
     padding-top: 1.5rem;
   }
@@ -359,7 +395,7 @@ const datosEstructurados = {
     font-weight: 700;
   }
   .horario :global(tr.hoy th)::after {
-    content: ' (hoy)';
+    content: attr(data-hoy);
     font-weight: 400;
     color: var(--tinta-suave);
   }

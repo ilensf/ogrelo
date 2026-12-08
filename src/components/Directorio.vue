@@ -4,7 +4,8 @@ import Mapa from './Mapa.vue';
 import type { PuntoMapa } from './Mapa.vue';
 import { etiquetaCocina, textos, type Idioma } from '../i18n';
 import { DIETAS, SERVICIOS, esTienda } from '../lib/etiquetas';
-import { ahoraLocal, estadoAhora, type Estado } from '../lib/horario';
+import { describirEstado, estadoAhora, type Estado } from '../lib/horario';
+import { distanciaM, formatearDistancia, type Punto } from '../lib/geo';
 import type { Dieta, RestauranteVista, Servicio } from '../lib/tipos';
 
 const props = defineProps<{ restaurantes: RestauranteVista[]; base: string; idioma: Idioma }>();
@@ -15,8 +16,8 @@ const modo = ref<'comer' | 'comprar'>('comer');
 const hayTiendas = computed(() => props.restaurantes.some((r) => esTienda(r.dieta)));
 const lista = computed(() => props.restaurantes.filter((r) => esTienda(r.dieta) === (modo.value === 'comprar')));
 
-type Orden = 'recomendado' | 'abierto' | 'nota' | 'nombre';
-const ORDENES: Orden[] = ['recomendado', 'abierto', 'nota', 'nombre'];
+type Orden = 'recomendado' | 'cerca' | 'abierto' | 'nota' | 'nombre';
+const ORDENES: Orden[] = ['recomendado', 'cerca', 'abierto', 'nota', 'nombre'];
 
 // --- Filtros ---------------------------------------------------------------
 const texto = ref('');
@@ -31,6 +32,37 @@ const resaltado = ref<string | null>(null);
 const hojaAbierta = ref(false);
 const orden = ref<Orden>('recomendado');
 const enfoque = ref<{ id: string; n: number } | null>(null);
+
+// --- Más cerca de mí ----------------------------------------------------------
+// La ubicación se queda en el navegador: no va en la URL ni se envía a ningún sitio.
+const ubicacion = ref<Punto | null>(null);
+const avisoUbicacion = ref('');
+let ordenPrevio: Orden = 'recomendado';
+/** Si no hay ubicación, se vuelve al orden anterior dejando visible el motivo. */
+let conservarAviso = false;
+function renunciar(aviso: string) {
+  conservarAviso = true;
+  orden.value = ordenPrevio;
+  avisoUbicacion.value = aviso;
+}
+function pedirUbicacion() {
+  if (ubicacion.value) return;
+  if (!('geolocation' in navigator)) return renunciar(t.directorio.ubicacion.noDisponible);
+  avisoUbicacion.value = t.directorio.ubicacion.buscando;
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      avisoUbicacion.value = '';
+      ubicacion.value = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+    },
+    (err) => renunciar(err.code === err.PERMISSION_DENIED ? t.directorio.ubicacion.sinPermiso : t.directorio.ubicacion.fallo),
+    { enableHighAccuracy: false, timeout: 10_000, maximumAge: 5 * 60_000 },
+  );
+}
+const distancias = computed<Record<string, number>>(() => {
+  const u = ubicacion.value;
+  if (!u || orden.value !== 'cerca') return {};
+  return Object.fromEntries(lista.value.filter((r) => r.coords).map((r) => [r.id, distanciaM(u, r.coords!)]));
+});
 
 // La hora solo se conoce en el navegador; hasta entonces no mostramos estado.
 const ahora = ref<Date | null>(null);
@@ -61,7 +93,7 @@ const normalizar = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, 
 const estados = computed<Record<string, Estado>>(() => {
   if (!ahora.value) return {};
   const res: Record<string, Estado> = {};
-  for (const r of lista.value) res[r.id] = estadoAhora(r.horario, ahora.value);
+  for (const r of lista.value) res[r.id] = estadoAhora(r.horario, ahora.value, r.cierres);
   return res;
 });
 
@@ -92,6 +124,11 @@ const visibles = computed(() => {
   if (orden.value === 'abierto' && ahora.value) l.sort((a, b) => Number(!!estados.value[b.id]?.abierto) - Number(!!estados.value[a.id]?.abierto));
   else if (orden.value === 'nota') l.sort((a, b) => puntuacion(b) - puntuacion(a));
   else if (orden.value === 'nombre') l.sort((a, b) => a.nombre.localeCompare(b.nombre, props.idioma));
+  else if (orden.value === 'cerca' && ubicacion.value) {
+    // Más cerca primero; los que no tienen ubicación, al final
+    const d = distancias.value;
+    l.sort((a, b) => (d[a.id] ?? Infinity) - (d[b.id] ?? Infinity));
+  }
   return l;
 });
 
@@ -161,11 +198,7 @@ function fichaUrl(id: string) {
 
 function textoEstado(id: string): string {
   const e = estados.value[id];
-  if (!e || !ahora.value) return '';
-  if (e.abierto) return t.horario.abierto(e.cierra);
-  if (!e.abre || !e.diaAbre) return t.sinHorario;
-  const hoy = ahoraLocal(ahora.value).dia;
-  return e.diaAbre === hoy ? t.horario.cerradoHoy(e.abre) : t.horario.cerradoDia(t.dias[e.diaAbre].toLowerCase(), e.abre);
+  return e && ahora.value ? describirEstado(e, props.idioma, ahora.value) : '';
 }
 
 const nota = (r: RestauranteVista) => r.valoraciones[0];
@@ -182,7 +215,8 @@ function leerUrl() {
   soloAbiertos.value = p.get('abierto') === '1';
   modo.value = p.get('tipo') === 'tiendas' && hayTiendas.value ? 'comprar' : 'comer';
   const o = p.get('orden') as Orden | null;
-  orden.value = o && ORDENES.includes(o) ? o : 'recomendado';
+  // «Más cerca» no se restaura desde la URL: pediría la ubicación nada más entrar.
+  orden.value = o && ORDENES.includes(o) && o !== 'cerca' ? o : 'recomendado';
 }
 function escribirUrl() {
   const p = new URLSearchParams();
@@ -194,7 +228,7 @@ function escribirUrl() {
   if (servicios.value.length) p.set('servicios', servicios.value.join(','));
   if (soloAbiertos.value) p.set('abierto', '1');
   if (modo.value === 'comprar') p.set('tipo', 'tiendas');
-  if (orden.value !== 'recomendado') p.set('orden', orden.value);
+  if (orden.value !== 'recomendado' && orden.value !== 'cerca') p.set('orden', orden.value);
   const qs = p.toString();
   history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
 }
@@ -215,6 +249,16 @@ onMounted(() => {
     resaltado.value = null;
   });
   watch([texto, dietas, barrio, cocina, precioMax, servicios, soloAbiertos, orden, modo], escribirUrl, { deep: true });
+  watch(orden, (nuevo, viejo) => {
+    if (nuevo === 'cerca') {
+      ordenPrevio = viejo;
+      pedirUbicacion();
+    } else if (conservarAviso) {
+      conservarAviso = false;
+    } else {
+      avisoUbicacion.value = '';
+    }
+  });
 });
 onBeforeUnmount(() => {
   clearInterval(reloj);
@@ -353,6 +397,7 @@ onBeforeUnmount(() => {
             </select>
           </label>
         </div>
+        <p v-if="avisoUbicacion" class="aviso-ubicacion" role="status">{{ avisoUbicacion }}</p>
 
         <ol class="lista">
           <li
@@ -377,6 +422,7 @@ onBeforeUnmount(() => {
                 </span>
                 <span class="fila-pie">
                   <span class="etq">{{ t.dietas[r.dieta].corto }}</span>
+                  <span v-if="distancias[r.id] !== undefined" class="distancia">{{ t.directorio.aDistancia(formatearDistancia(distancias[r.id], idioma)) }}</span>
                   <span
                     v-if="ahora"
                     class="estado"
@@ -420,6 +466,17 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+}
+
+/* --- Más cerca de mí --- */
+.aviso-ubicacion {
+  margin: 0 0 0.5rem;
+  font-size: 0.88rem;
+  color: var(--tinta-suave);
+}
+.distancia {
+  font-weight: 600;
+  color: var(--tinta);
 }
 
 /* --- Barra superior --- */

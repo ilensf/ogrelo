@@ -17,6 +17,7 @@
       "mie": [["10:00", "16:00"]], "jue": [["10:00", "16:00"]], "vie": [["10:00", "16:00"]],
       "sab": [["10:00", "16:00"]], "dom": [["12:00", "16:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Pionera de la cocina vegana en la ciudad y elegida mejor restaurante vegetariano de España en los Premios Just Eat 2026. Recetario gallego en versión vegetal —empanadillas de zorza, croquetas, platos de cuchara— y dulces caseros. Solo tiene mesas en el exterior del mercado.",
     "destacados": ["Empanadillas de zorza", "Croquetas", "Repostería casera"],
     "servicios": ["terraza", "para-llevar", "domicilio"],
@@ -29,7 +30,7 @@
     "ciudad": "a-coruna",
     "dieta": "vegano",
     "cocina": ["gallega", "tapas", "bar"],
-    "barrio": "centro",
+    "barrio": "monte-alto",
     "direccion": "Rúa San José, 19, A Coruña",
     "coords": { "lat": 43.374366, "lng": -8.395929, "exactas": true },
     "telefono": "+34672775679",
@@ -41,6 +42,7 @@
       "mie": [["17:00", "01:30"]], "jue": [["17:00", "01:30"]], "vie": [["17:00", "02:30"]],
       "sab": [["17:00", "02:30"]], "dom": [["12:00", "18:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Taberna 100 % vegana de temática esotérica. Versiones vegetales de raxo, zorza, croquetas y tortilla, tapas y postres caseros, con cócteles, cerveza artesana y vino ecológico.",
     "destacados": ["Raxo vegano", "Tortilla", "Cócteles"],
     "servicios": ["terraza", "wifi"],
@@ -66,6 +68,7 @@
       "jue": [["13:00", "01:00"]], "vie": [["13:30", "01:00"]], "sab": [["13:30", "01:30"]],
       "dom": [["13:30", "17:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Taberna de ambiente rockero con media carta vegana y la otra media omnívora. Raxo y zorza veganos, tortilla, gyozas y burrito masala, además de una colección de salsas picantes. Admite perros.",
     "destacados": ["Raxo con patatas", "Tortilla vegana", "Salsas picantes"],
     "servicios": ["pet-friendly", "para-llevar"],
@@ -90,6 +93,7 @@
       "mie": [["09:00", "01:00"]], "jue": [["09:00", "01:00"]], "vie": [["09:00", "02:30"]],
       "sab": [["10:00", "02:30"]], "dom": [["10:00", "02:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Bar-restaurante con los platos veganos marcados en carta: croquetas con salsa de tomate, tallarines con setas, falafel y tarta de manzana. También desayunos y cócteles.",
     "destacados": ["Croquetas veganas", "Falafel", "Tarta de manzana"],
     "servicios": ["terraza", "para-llevar", "wifi"],
@@ -114,6 +118,7 @@
       "lun": [["20:00", "23:30"]], "mie": [["13:00", "16:00"], ["20:00", "23:30"]], "jue": [["13:00", "16:00"], ["20:00", "23:30"]],
       "vie": [["13:00", "16:00"], ["20:00", "23:30"]], "sab": [["13:00", "16:00"], ["20:00", "23:30"]], "dom": [["13:00", "16:00"], ["20:00", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cocina asiática con producto gallego. Hay versión vegana de arroces, woks, bao y ensaladas.",
     "destacados": ["Bao vegano", "Wok de verduras"],
     "servicios": ["para-llevar", "domicilio", "accesible"],
@@ -139,6 +144,7 @@
       "jue": [["19:30", "23:30"]], "vie": [["13:30", "16:00"], ["19:30", "23:30"]], "sab": [["13:30", "16:00"], ["19:30", "23:30"]],
       "dom": [["19:30", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Tapas venezolanas con un apartado vegano: arepas, hamburguesa, yuca frita con guacamole, arroz frito, rollitos y una tabla para compartir.",
     "destacados": ["Arepas", "Yuca con guacamole", "Tabla vegana"],
     "servicios": ["terraza", "sin-gluten", "para-llevar"],
@@ -163,6 +169,7 @@
       "mie": [["13:00", "16:00"], ["21:00", "23:30"]], "jue": [["13:00", "16:00"], ["21:00", "23:30"]], "vie": [["13:00", "16:00"], ["21:00", "23:30"]],
       "sab": [["13:00", "16:00"], ["21:00", "23:30"]], "dom": [["13:00", "16:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Suvlakería griega a un paso de María Pita. Opciones veganas como la fava de Santorini, hojas de parra rellenas y falafel.",
     "destacados": ["Fava de Santorini", "Dolmades", "Falafel"],
     "servicios": ["para-llevar"],
@@ -187,6 +194,7 @@
       "mie": [["13:00", "16:00"], ["21:00", "23:30"]], "jue": [["13:00", "16:00"], ["21:00", "23:30"]], "vie": [["13:00", "16:00"], ["21:00", "23:30"]],
       "sab": [["13:00", "16:00"], ["21:00", "23:30"]], "dom": [["13:00", "16:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cocina griega casera en la Ciudad Vieja. Los platos vegetarianos están señalados en la carta y muchos se pueden pedir en versión vegana.",
     "destacados": ["Platos vegetarianos señalados"],
     "servicios": ["terraza", "wifi"],
@@ -211,6 +219,7 @@
       "mar": [["12:00", "17:00"], ["20:00", "00:00"]], "mie": [["12:00", "17:00"], ["20:00", "00:00"]], "jue": [["12:00", "17:00"], ["20:00", "00:00"]],
       "vie": [["12:00", "17:00"], ["20:00", "00:00"]], "sab": [["12:00", "17:00"], ["20:00", "01:00"]], "dom": [["12:00", "17:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cocina siria y libanesa con muchos entrantes veganos de serie: hummus, baba ganush, muhammara y falafel.",
     "destacados": ["Hummus", "Muhammara", "Falafel"],
     "servicios": ["para-llevar", "domicilio"],
@@ -235,6 +244,7 @@
       "mar": [["10:30", "00:00"]], "mie": [["10:30", "00:00"]], "jue": [["10:30", "00:00"]],
       "vie": [["10:30", "00:00"]], "sab": [["10:30", "00:00"]], "dom": [["11:30", "16:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cocina colombiana y venezolana con opciones veganas: empanadillas, arepa de puerro y setas, hallaca, ensalada de quinoa y lentejas, brownie vegano.",
     "destacados": ["Arepa de puerro y setas", "Hallaca", "Brownie vegano"],
     "servicios": ["terraza", "sin-gluten", "para-llevar", "accesible", "wifi"],
@@ -259,6 +269,7 @@
       "lun": [["09:00", "00:00"]], "mar": [["09:00", "00:00"]], "mie": [["09:00", "00:00"]],
       "jue": [["09:00", "00:00"]], "vie": [["09:00", "02:30"]], "sab": [["10:30", "02:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cafetería con platos veganos y sin gluten: croquetas, bollería, hamburguesas, pasta y tostas. Bebidas vegetales para el café.",
     "destacados": ["Bollería vegana", "Hamburguesa"],
     "servicios": ["terraza", "sin-gluten", "accesible", "wifi"],
@@ -283,6 +294,7 @@
       "mar": [["09:30", "16:00"]], "mie": [["09:30", "16:00"]], "jue": [["09:30", "16:00"]],
       "vie": [["09:30", "16:30"]], "sab": [["09:30", "16:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Puesto del Mercado de San Agustín con producto de temporada. Desayunos y comidas con opciones veganas: tostas, untables, hummus, curry de lentejas y crema de tomate.",
     "destacados": ["Curry de lentejas", "Hummus"],
     "servicios": ["para-llevar", "accesible"],
@@ -308,6 +320,7 @@
       "jue": [["13:30", "16:00"], ["20:30", "23:30"]], "vie": [["13:30", "16:00"], ["20:30", "23:30"]], "sab": [["13:30", "16:00"], ["20:30", "23:30"]],
       "dom": [["13:30", "16:00"], ["20:30", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cocina tailandesa y del sudeste asiático. Bao, rollitos, gyozas, ramen, japchae, pad thai y nasi goreng se pueden pedir en versión vegana.",
     "destacados": ["Pad thai", "Nasi goreng"],
     "servicios": ["terraza"],
@@ -333,6 +346,7 @@
       "jue": [["13:00", "23:30"]], "vie": [["13:00", "23:30"]], "sab": [["13:00", "23:30"]],
       "dom": [["13:00", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Restaurante indio con sección vegetariana. Cocinan con aceite de girasol en lugar de ghee, así que samosas, naan, dal y el curry de verduras son aptos para veganos.",
     "destacados": ["Dal", "Samosas", "Curry de verduras"],
     "servicios": ["para-llevar", "domicilio"],
@@ -357,6 +371,7 @@
       "mie": [["13:30", "16:00"], ["20:30", "23:00"]], "jue": [["13:30", "16:00"], ["20:30", "23:00"]], "vie": [["13:30", "16:30"], ["20:30", "00:00"]],
       "sab": [["13:30", "16:30"], ["20:30", "00:00"]], "dom": [["13:30", "16:30"], ["20:30", "22:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Tailandés con algunos platos vegetarianos y veganos en carta; el personal adapta casi cualquier curry, wok o noodles si lo pides.",
     "destacados": ["Curris adaptables"],
     "servicios": ["accesible"],
@@ -382,6 +397,7 @@
       "jue": [["08:30", "16:30"], ["18:00", "02:00"]], "vie": [["08:30", "16:30"], ["18:00", "03:00"]], "sab": [["12:00", "03:00"]],
       "dom": [["12:00", "02:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Taberna en plena plaza de María Pita con hamburguesas, falafel, hummus, fajitas y bravas veganas. Cerveza vegana y bebidas vegetales.",
     "destacados": ["Hamburguesa vegana", "Bravas"],
     "servicios": ["terraza", "accesible", "wifi"],
@@ -407,6 +423,7 @@
       "jue": [["13:00", "16:00"], ["20:00", "23:30"]], "vie": [["13:00", "16:00"], ["20:00", "23:30"]], "sab": [["13:00", "16:00"], ["20:00", "23:30"]],
       "dom": [["13:00", "16:00"], ["20:00", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Smashburgers con una sección vegana que va creciendo: hamburguesas sin pollo, nuggets, patatas con beicon y cheddar veganos.",
     "destacados": ["Hamburguesa No Pollo", "Nuggets veganos"],
     "servicios": ["terraza", "para-llevar", "domicilio"],
@@ -432,6 +449,7 @@
       "jue": [["12:00", "00:00"]], "vie": [["12:00", "00:00"]], "sab": [["12:00", "04:30"]],
       "dom": [["12:00", "00:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Pizzería para llevar con varias pizzas veganas, con mozzarella, chorizo y proteína de soja vegetales.",
     "destacados": ["Pizzas veganas"],
     "servicios": ["para-llevar", "domicilio"],
@@ -456,6 +474,7 @@
       "lun": [["20:30", "23:30"]], "mar": [["13:30", "15:30"], ["20:30", "23:30"]], "mie": [["13:30", "15:30"], ["20:30", "23:30"]],
       "jue": [["13:30", "15:30"], ["20:30", "23:30"]], "vie": [["13:30", "16:00"], ["20:30", "00:00"]], "sab": [["13:30", "16:00"], ["20:30", "00:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Pizzería napolitana con dos pizzas veganas marcadas en carta, hechas con queso vegetal.",
     "destacados": ["Pizza napolitana vegana"],
     "servicios": ["para-llevar", "domicilio"],
@@ -480,6 +499,7 @@
       "mar": [["12:00", "00:00"]], "mie": [["12:00", "00:00"]], "jue": [["12:00", "00:00"]],
       "vie": [["12:00", "00:00"]], "sab": [["12:00", "00:00"]], "dom": [["12:00", "00:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Ramen con versión vegana etiquetada, además de ensalada de wakame y brotes de bambú.",
     "destacados": ["Ramen vegano"],
     "servicios": ["para-llevar", "accesible", "wifi"],
@@ -505,6 +525,7 @@
       "jue": [["13:00", "16:00"], ["20:00", "23:00"]], "vie": [["13:00", "22:30"]], "sab": [["13:00", "22:30"]],
       "dom": [["13:00", "22:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Bar de comida gallega en Monte Alto con algunos platos veganos: pulpo á feira vegetal, hamburguesa Beyond, gyozas y croquetas.",
     "destacados": ["Pulpo á feira vegano", "Croquetas"],
     "servicios": ["terraza", "para-llevar", "domicilio", "wifi"],
@@ -530,6 +551,7 @@
       "jue": [["12:00", "23:30"]], "vie": [["12:00", "23:30"]], "sab": [["12:00", "23:30"]],
       "dom": [["12:00", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Comida mexicana rápida que montas tú: tacos, burritos, nachos y ensaladas con carne vegetal. De las salsas, solo las vinagretas son veganas.",
     "destacados": ["Burrito con carne vegetal"],
     "servicios": ["terraza", "para-llevar", "domicilio"],
@@ -554,6 +576,7 @@
       "lun": [["09:00", "14:00"], ["17:00", "21:00"]], "mar": [["09:00", "14:00"], ["17:00", "21:00"]], "mie": [["09:00", "14:00"], ["17:00", "21:00"]],
       "jue": [["09:00", "14:00"], ["17:00", "21:00"]], "vie": [["09:00", "14:00"], ["17:00", "21:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Cafetería dentro de una tienda de productos sostenibles frente a la bahía del Orzán. Tartaletas, bowls y bollería veganos, con bebidas vegetales.",
     "destacados": ["Bowls veganos", "Tartaletas"],
     "servicios": ["terraza", "accesible"],
@@ -583,6 +606,7 @@
       "jue": [["13:30", "16:30"]], "dom": [["13:30", "16:30"]], "vie": [["13:30", "16:30"], ["19:30", "00:00"]],
       "sab": [["13:30", "16:30"], ["19:30", "00:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Restaurante vegetariano y vegano abierto en 2019 cerca del casco histórico. Carta de platos del mundo, con woks, boles, ramen, curris y hamburguesas. En invierno reduce las cenas a viernes y sábado.",
     "destacados": ["Ramen con tofu ahumado", "Bol tex-mex", "Curry thai"]
   },
@@ -609,6 +633,7 @@
       "jue": [["13:00", "16:00"]], "vie": [["13:00", "16:00"]], "sab": [["13:00", "16:00"]],
       "dom": [["13:00", "16:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Puesto vegetariano dentro del mercado La Galiciana, con sushi, hamburguesas y tacos veganos, y opciones para personas con alergia al gluten.",
     "destacados": ["Hamburguesa de soja", "Tacos veganos", "Sushi vegano"]
   },
@@ -634,6 +659,7 @@
       "lun": [["13:00", "16:00"], ["20:00", "23:30"]], "mar": [["13:00", "16:00"], ["20:00", "23:30"]], "mie": [["13:00", "16:00"], ["20:00", "23:30"]],
       "jue": [["13:00", "16:00"], ["20:00", "23:30"]], "vie": [["13:00", "16:00"], ["20:00", "23:30"]], "sab": [["13:00", "16:00"], ["20:00", "23:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Restaurante vegetariano de cocina casera con verdura de temporada y varios platos veganos. Conviene preguntar cuáles hay ese día.",
     "destacados": ["Lasaña de shiitake y espinacas", "Berenjena rellena de seitán", "Brownie vegano"]
   },
@@ -659,6 +685,7 @@
       "mar": [["10:00", "16:00"]], "mie": [["10:00", "16:00"]], "jue": [["10:00", "16:00"]],
       "vie": [["10:00", "16:00"], ["20:30", "23:00"]], "sab": [["10:00", "16:00"], ["20:30", "23:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Hamburguesería vegetariana con hamburguesas propias, varias de ellas veganas, además de falafel, hummus y postres veganos.",
     "destacados": ["Hamburguesa vegana de algas y mijo", "Hamburguesa de grelos con tetilla", "Falafel"]
   },
@@ -685,6 +712,7 @@
       "jue": [["12:00", "00:30"]], "vie": [["12:00", "00:30"]], "sab": [["12:00", "00:30"]],
       "dom": [["12:00", "00:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Local de comida rápida con dos o tres platos veganos, entre ellos un döner de falafel y hummus.",
     "destacados": ["Döner de falafel", "Hummus"]
   },
@@ -710,6 +738,7 @@
       "lun": [["09:30", "17:00"]], "mar": [["09:30", "17:00"]], "mie": [["09:30", "17:00"]],
       "jue": [["09:30", "17:00"]], "vie": [["09:30", "17:00"], ["20:00", "00:00"]], "sab": [["11:00", "17:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Restaurante 100 % vegano de comida casera con menú del día, y versiones vegetales de recetas como los callos o la boloñesa.",
     "destacados": ["Croquetas", "Albóndigas de quinoa", "Callos veganos"]
   },
@@ -736,6 +765,7 @@
       "jue": [["17:30", "00:00"]], "vie": [["17:30", "00:30"]], "sab": [["13:00", "00:30"]],
       "dom": [["13:00", "23:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Bar de tapas sin carne con una oferta vegana muy amplia, de inspiración mexicana.",
     "destacados": ["Enchiladas veganas", "Quesadillas de espinacas", "Tacos"]
   },
@@ -761,6 +791,7 @@
       "mar": [["09:00", "16:30"]], "mie": [["09:00", "16:30"]], "jue": [["09:00", "16:30"]],
       "vie": [["09:00", "16:30"]], "sab": [["09:00", "16:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Café vegetariano con los platos veganos señalados en la carta, desde desayunos hasta bocadillos y hamburguesas.",
     "destacados": ["Bocadillo de albóndigas veganas", "Hamburguesa de champiñones", "Hummus"]
   },
@@ -786,6 +817,7 @@
       "lun": [["10:00", "16:00"]], "jue": [["10:00", "23:00"]], "vie": [["10:00", "23:00"]],
       "sab": [["10:00", "23:00"]], "dom": [["10:00", "23:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con opciones de proteína vegetal Heura. Hay hamburguesas y bocadillos que se adaptan pidiéndolos sin huevo ni queso, pero conviene preguntar antes.",
     "destacados": ["Hamburguesa Heura", "Pollo vegetal Heura"]
   },
@@ -811,6 +843,7 @@
       "mar": [["10:00", "16:30"], ["19:00", "00:00"]], "mie": [["10:00", "16:30"], ["19:00", "00:00"]], "jue": [["10:00", "16:30"], ["19:00", "00:00"]],
       "vie": [["10:00", "17:00"], ["19:00", "01:00"]], "sab": [["10:00", "17:00"], ["19:00", "01:00"]], "dom": [["10:00", "16:30"]]
     },
+    "verificado": "2026-11",
     "resumen": "Bar con carta vegana propia: pizzas con queso vegetal, ensaladas y algún postre.",
     "destacados": ["Pizzas veganas", "Ensaladas"]
   },
@@ -837,6 +870,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de Aller Ulloa, 7, 15703 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Cocina portuguesa con acento gallego y un menú vegano diario de tres platos, con la oferta señalada en la carta."
   },
   {
@@ -863,6 +897,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de San Pedro, 28, 15703 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Restaurante indio en pleno Camino Francés con un thali vegano y platos veganos marcados, que se cocinan aparte de la carne."
   },
   {
@@ -888,6 +923,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Avenida de Lugo, 3-5, bajo, 15702 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Cocina china casera con varios platos veganos identificados en la carta, además de información de alérgenos."
   },
   {
@@ -910,6 +946,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa do Pintor Juan Luís, 3, bajo, 15702 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Cafetería y comidas saludables con carta mixta, donde los platos sin ingredientes animales llevan la etiqueta «vegano». También desayunos y tartas veganas por encargo."
   },
   {
@@ -932,6 +969,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Conga, 6, 15704 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Local pequeño junto a la catedral dedicado a la comida callejera vegana casera."
   },
   {
@@ -954,6 +992,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de San Pedro, 113, 15703 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Bar de tapas y brunch vegetariano con opciones veganas, además de hamburguesas, zumos y tartas."
   },
   {
@@ -979,6 +1018,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de San Pedro, 118, 15703 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Cafetería vegetariana de brunch con carta vegana y repostería propia."
   },
   {
@@ -1004,6 +1044,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa das Rodas, 33, bajo, 15704 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Tapas vegetarianas en el casco histórico con carta vegana claramente señalada y propuestas que van cambiando."
   },
   {
@@ -1026,6 +1067,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Praciña das Penas, 2, 15704 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Cocina de fusión centrada en los platos vegetales, con algunas propuestas de carne y pescado y postres veganos."
   },
   {
@@ -1048,6 +1090,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa das Casas Reais, 2, Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Cocina árabe para tomar o llevar, recogida en directorios como apta para veganos. Conviene preguntar qué platos lo son."
   },
   {
@@ -1074,6 +1117,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Avenida de Rosalía de Castro, 12, 15701 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Restaurante de sushi con dos o tres platos veganos señalados en la carta."
   },
   {
@@ -1099,6 +1143,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa do Roupeiro, 6, 36201 Vigo",
+    "verificado": "2026-11",
     "resumen": "Tapería 100 % vegana en el centro, con menú del día entre semana y carta de pizzas, fajitas, boles y postres caseros. El local es pequeño."
   },
   {
@@ -1124,6 +1169,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa das Teixugueiras, 20, 36212 Vigo",
+    "verificado": "2026-11",
     "resumen": "Gastrobar orientado a vegetarianos y veganos en el barrio de Navia, con menú del día, tapas, bocadillos y hamburguesas."
   },
   {
@@ -1146,6 +1192,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Baixada á Fonte, 10, 36202 Vigo",
+    "verificado": "2026-11",
     "resumen": "Obrador vegano con bollería, panes y salados artesanos, además de café."
   },
   {
@@ -1168,6 +1215,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa do Placer, 4, Vigo",
+    "verificado": "2026-11",
     "resumen": "Restaurante vegetariano en el centro de Vigo con opciones aptas para veganos."
   },
   {
@@ -1190,6 +1238,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Vázquez Varela, 44, bajo, 36204 Vigo",
+    "verificado": "2026-11",
     "resumen": "Tienda ecológica con cafetería y menú del día, con muchas opciones veganas y sin gluten."
   },
   {
@@ -1212,6 +1261,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de Pizarro, 25, 36204 Vigo",
+    "verificado": "2026-11",
     "resumen": "Café de especialidad con dulces y salados de producto local, entre ellos repostería vegana y bebidas vegetales."
   },
   {
@@ -1234,6 +1284,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Joaquín Yáñez, 5, bajo, Vigo",
+    "verificado": "2026-11",
     "resumen": "Cocina mexicana y tapas, recogida en directorios como apta para veganos. Conviene preguntar qué platos lo son."
   },
   {
@@ -1256,6 +1307,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Avenida de Castelao, 51, 36209 Vigo",
+    "verificado": "2026-11",
     "resumen": "Pizzería de barrio con reparto que tiene pizza vegana con salsa barbacoa vegetal."
   },
   {
@@ -1281,6 +1333,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Senra, 20, 15702 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Churrería con churros de base vegana, chocolate negro vegano y varios acompañamientos."
   },
   {
@@ -1306,6 +1359,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Avenida de Rosalía de Castro, 90, 15701 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Dulcería y cafetería argentina con varias tartas y dulces veganos."
   },
   {
@@ -1331,6 +1385,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Valle Inclán, 9, 32004 Ourense",
+    "verificado": "2026-11",
     "resumen": "Gastrococtelería mediterránea con carta vegana separada y varios platos que se adaptan si lo pides."
   },
   {
@@ -1357,6 +1412,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Valle Inclán, 11, 32004 Ourense",
+    "verificado": "2026-11",
     "resumen": "Tetería y brunch con los platos veganos claramente marcados y bebidas vegetales."
   },
   {
@@ -1382,6 +1438,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Parque das Mercedes, 4, 32004 Ourense",
+    "verificado": "2026-11",
     "resumen": "Restaurante de fusión con carta vegana separada, hamburguesa propia y pan sin gluten casero."
   },
   {
@@ -1407,6 +1464,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Valle Inclán, 41, bajo, 32004 Ourense",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con la opción de sustituir la carne por una base vegetal. Tiene dos o tres platos veganos señalados."
   },
   {
@@ -1433,6 +1491,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Valle Inclán, 39, 32004 Ourense",
+    "verificado": "2026-11",
     "resumen": "Bufé asiático con pocas opciones veganas y mal señalizadas. Conviene preguntar por los ingredientes."
   },
   {
@@ -1455,6 +1514,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Lepanto, 5, 32005 Ourense",
+    "verificado": "2026-11",
     "resumen": "Bar de ramen y cocina asiática con opciones veganas, vegetarianas, sin lactosa y sin gluten."
   },
   {
@@ -1477,6 +1537,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Doutor Fleming, 7, bajo, 32003 Ourense",
+    "verificado": "2026-11",
     "resumen": "Comedor vegetariano con menú del día y tienda ecológica, con raíces como tienda natural desde 1988 y opciones veganas."
   },
   {
@@ -1502,6 +1563,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa do Ecuador, 80, 36204 Vigo",
+    "verificado": "2026-11",
     "resumen": "Tapería de cocina de mercado 100 % sin gluten, con carta vegana claramente señalada y menú del día."
   },
   {
@@ -1527,6 +1589,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Avenida da Gran Vía, 36202 Vigo",
+    "verificado": "2026-11",
     "resumen": "Ramen japonés con varias versiones veganas claramente marcadas en la carta."
   },
   {
@@ -1549,6 +1612,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Lepanto, 3, 32005 Ourense",
+    "verificado": "2026-11",
     "resumen": "Restaurante gallego con carta vegana, parrillas de verduras y versiones vegetales de platos de marisco."
   },
   {
@@ -1574,6 +1638,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Paz, 10, 32005 Ourense",
+    "verificado": "2026-11",
     "resumen": "Bar de tapas y bocadillos con varias opciones veganas, sobre todo en fin de semana, y platos fuera de carta si lo pides."
   },
   {
@@ -1600,6 +1665,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Praza de Santa Eufemia, 1, 32005 Ourense",
+    "verificado": "2026-11",
     "resumen": "Sushi urbano con varias opciones veganas. Conviene confirmar los ingredientes de gyozas y miso."
   },
   {
@@ -1625,6 +1691,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Marcelo Macías, 56, 32002 Ourense",
+    "verificado": "2026-11",
     "resumen": "Cafetería con desayunos veganos sencillos, claramente marcados, y bebida de soja para el café."
   },
   {
@@ -1651,6 +1718,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de Rosalía de Castro, 48, 36201 Vigo",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con al menos tres hamburguesas veganas en carta."
   },
   {
@@ -1673,6 +1741,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Padre Luis María Fernández, 5, 36002 Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Cocina mediterránea con oferta vegetariana, vegana y sin gluten, de falafel y hummus a cuscús."
   },
   {
@@ -1695,6 +1764,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Peregrina, 16, Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Mesón que sirve carne, pero tiene opciones veganas y un menú vegano y vegetariano los miércoles."
   },
   {
@@ -1717,6 +1787,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Figueroa, 21, 36002 Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Cocina marroquí con opciones vegetarianas, veganas y sin gluten. Conviene preguntar qué platos son veganos."
   },
   {
@@ -1739,6 +1810,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Maceda, 8, Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Bar acogedor del casco antiguo con comida vegetariana y vegana. Conviene preguntar qué platos son veganos."
   },
   {
@@ -1761,6 +1833,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Virxe do Camiño, 16, 36004 Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Pizzas y pastas con opciones veganas, sin gluten y sin lactosa. Conviene preguntar qué platos son veganos."
   },
   {
@@ -1783,6 +1856,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Frei Xoán de Navarrete, 10, 36001 Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Bocadillos y comida rápida con platos veganos y una cocina dedicada a sin gluten y sin lactosa. Conviene preguntar qué platos son veganos."
   },
   {
@@ -1805,6 +1879,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Travesía Charino, 2, Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Restaurante indio recogido en directorios de cocina vegetariana. Conviene preguntar qué platos son veganos."
   },
   {
@@ -1827,6 +1902,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Sagasta, 22, 36001 Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Panadería con repostería vegana, recomendada para el desayuno."
   },
   {
@@ -1849,6 +1925,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Magdalena, 98, Ferrol",
+    "verificado": "2026-11",
     "resumen": "Café-bar vegetariano con cocina abierta todo el día, propuestas veganas y repostería casera."
   },
   {
@@ -1874,6 +1951,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Estrada de Catabois, 516, 15405 Ferrol",
+    "verificado": "2026-11",
     "resumen": "Cocina brasileña con un apartado de opciones veganas y vegetarianas."
   },
   {
@@ -1899,6 +1977,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Estrada de Catabois, 433, 15405 Ferrol",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería de barrio con dos hamburguesas veganas de tofu."
   },
   {
@@ -1921,6 +2000,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Igrexa, 34, 15402 Ferrol",
+    "verificado": "2026-11",
     "resumen": "Cafetería-restaurante tradicional con un pequeño apartado vegano en la carta."
   },
   {
@@ -1943,6 +2023,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Estrada de Porto Graña, 15401 Ferrol",
+    "verificado": "2026-11",
     "resumen": "Restaurante de fusión junto al muelle con udon y sushi en versión vegetal. Conviene preguntar qué platos son veganos."
   },
   {
@@ -1965,6 +2046,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Pardo Baixo, 28, 15403 Ferrol",
+    "verificado": "2026-11",
     "resumen": "Hostal con cafetería y bar de tapas que sirve una hamburguesa vegana de Beyond Meat."
   },
   {
@@ -1987,6 +2069,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Raíña, 6, Lugo",
+    "verificado": "2026-11",
     "resumen": "Cafetería-restaurante de cocina sana y ecológica centrada en las verduras, con menú del día y opciones veganas y sin gluten."
   },
   {
@@ -2009,6 +2092,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Ronda da Muralla, 76, Lugo",
+    "verificado": "2026-11",
     "resumen": "Comida vegana para llevar elaborada con ingredientes ecológicos."
   },
   {
@@ -2034,6 +2118,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Estrela, 32, 15003 A Coruña",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería de carne gallega que permite cambiar la carne de la hamburguesa por un medallón de Beyond Meat por 1 € más, además de hamburguesas veggie."
   },
   {
@@ -2056,6 +2141,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de Fernando III o Santo, 4, 15701 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería de smash burgers con opción de carne vegetal."
   },
   {
@@ -2078,6 +2164,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Colón, 8, 36201 Vigo",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con dos hamburguesas veganas de Beyond Burger, con loncha vegetal y veganesas propias."
   },
   {
@@ -2100,6 +2187,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Estrada dos Baños de Arteixo, 43, 15008 A Coruña",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería en Marineda con dos hamburguesas veganas de Beyond Burger, con loncha vegetal y veganesas propias."
   },
   {
@@ -2122,6 +2210,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de Juan Flórez, 13, A Coruña",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2144,6 +2233,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa de Ramón y Cajal, Centro Comercial 4 Caminos, A Coruña",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2166,6 +2256,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Estrada dos Baños de Arteixo, 43, 15008 A Coruña",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2188,6 +2279,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Praza de Galicia, 3, Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2210,6 +2302,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Oporto, 15, Vigo",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2232,6 +2325,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Praza da Estación, 1, Centro Comercial Vialia, Vigo",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2254,6 +2348,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa da Habana, 63, Ourense",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2276,6 +2371,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa do Bispo Aguirre, 9, Lugo",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2298,6 +2394,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa Cobián Roffignac, 2, Pontevedra",
+    "verificado": "2026-11",
     "resumen": "Hamburguesería con una hamburguesa vegana de Beyond Meat, queso vegano y salsas veganas. Conviene confirmar que este local la tiene."
   },
   {
@@ -2323,6 +2420,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Avenida de Finisterre, 137, bajo, 15001 A Coruña",
+    "verificado": "2026-11",
     "resumen": "Carnicería vegana donde no se come, sino que se compra: salchichas, chorizo, morcilla y filetes de base vegetal para cocinar en casa. También tiene puesto en el Mercado de Elviña."
   },
   {
@@ -2348,6 +2446,7 @@
     "enlaces": {},
     "borrador": true,
     "direccion": "Rúa dos Pitelos, 26, bajo, 15702 Santiago de Compostela",
+    "verificado": "2026-11",
     "resumen": "Pequeña tienda 100 % vegana con alimentación a granel, tofu, seitán, tés, cosmética natural y productos para el hogar. Tiene tienda online con envíos."
   },
   {
@@ -2368,6 +2467,7 @@
       "mie": [["10:00", "14:00"]], "jue": [["10:00", "14:00"]], "vie": [["10:00", "14:00"]],
       "sab": [["10:00", "14:00"]]
     },
+    "verificado": "2026-11",
     "resumen": "Puesto de la carnicería vegana Mi Vaina en el Mercado de Elviña: salchichas, chorizo, morcilla y filetes de base vegetal para cocinar en casa. También tiene local en la Avenida de Finisterre.",
     "destacados": ["Chorizo vegano", "Morcilla vegana", "Salchichas veganas", "Filetes vegetales"],
     "servicios": [],
@@ -2397,6 +2497,7 @@
     "direccion": "Estrada dos Baños de Arteixo, 43 (Centro Comercial Marineda City), planta baja, A Coruña",
     "telefono": "+34661032070",
     "coords": { "lat": 43.344394, "lng": -8.427322, "exactas": true },
+    "verificado": "2026-11",
     "resumen": "Supermercado ecológico dentro del centro comercial Marineda City, con parking gratuito y panadería de libre servicio. Tiene una gama «Veggie» de productos veganos, aunque no todo lo que vende lo es.",
     "destacados": ["Gama Veggie", "Salsas y condimentos veganos", "Galletas y dulces veganos"]
   },
@@ -2422,6 +2523,7 @@
     "direccion": "Rúa de Juan Flórez, 65, 15005 A Coruña",
     "telefono": null,
     "coords": { "lat": 43.359437, "lng": -8.40512, "exactas": false },
+    "verificado": "2026-11",
     "resumen": "Supermercado ecológico en el Ensanche con panadería de libre servicio. Tiene una gama «Veggie» de productos veganos, aunque no todo lo que vende lo es.",
     "destacados": ["Gama Veggie", "Salsas y condimentos veganos", "Galletas y dulces veganos"]
   }

@@ -6,8 +6,9 @@
   "description": "O Grelo: guía de restaurantes veganos y vegetarianos de Galicia",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run data:validar && astro build",
+    "build": "node scripts/validar-datos.mjs && astro build",
     "preview": "astro preview",
+    "test": "vitest run",
     "data:validar": "node scripts/validar-datos.mjs",
     "data:geocodificar": "node scripts/geocodificar.mjs",
     "data:transporte": "node scripts/transporte.mjs"
@@ -21,6 +22,7 @@
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.12",
-    "adm-zip": "^0.6.1"
+    "adm-zip": "^0.6.1",
+    "vitest": "5.1.2"
   }
 }

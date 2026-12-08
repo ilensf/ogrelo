@@ -5,6 +5,15 @@ export type Franja = [string, string];
 export type Servicio =
   | 'terraza' | 'para-llevar' | 'domicilio' | 'pet-friendly' | 'sin-gluten' | 'accesible' | 'wifi';
 
+export type MotivoCierre = 'vacaciones' | 'obras';
+
+/** Cierre temporal, con fechas AAAA-MM-DD incluidas. */
+export interface Cierre {
+  desde: string;
+  hasta: string;
+  motivo?: MotivoCierre;
+}
+
 export interface Valoracion {
   fuente: string;
   nota: number;
@@ -30,6 +39,10 @@ export interface Restaurante {
   precio: 1 | 2 | 3 | null;
   precioNota: string | null;
   horario: Partial<Record<Dia, Franja[]>>;
+  /** Cierres temporales conocidos (vacaciones, obras). */
+  cierres?: Cierre[];
+  /** Mes en que se comprobaron por última vez horario, teléfono y precios (AAAA-MM). */
+  verificado: string;
   resumen: string;
   destacados: string[];
   servicios: Servicio[];

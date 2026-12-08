@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { IDIOMA_DEFECTO, IDIOMAS, raizIdioma, textos, type Idioma } from '../i18n';
+import { CONFIG } from '../config';
 
 interface Props {
   titulo: string;
@@ -102,7 +103,10 @@ const canonica = absoluta(idioma);
     <footer class="pie">
       <div class="contenedor pie-rejilla">
         <p>{t.sitio.pieDatos}</p>
-        <p>{t.sitio.pieMapa} <a href={`${raiz}acerca/`}>{t.sitio.pieGuia}</a>.</p>
+        <div class="pie-enlaces">
+          <p>{t.sitio.pieMapa} <a href={`${raiz}acerca/`}>{t.sitio.pieGuia}</a>.</p>
+          {CONFIG.web3formsClave && <p>{t.sitio.pieCorregir} <a href={`${raiz}correcciones/`}>{t.sitio.pieCorregirEnlace}</a>.</p>}
+        </div>
       </div>
     </footer>
     <script is:inline>
@@ -246,6 +250,11 @@ const canonica = absoluta(idioma);
   .pie-rejilla {
     display: grid;
     gap: 0.5rem;
+  }
+  .pie-enlaces {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
   }
   @media (min-width: 820px) {
     .pie-rejilla {

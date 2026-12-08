@@ -1,0 +1,316 @@
+---
+import Base from '../layouts/Base.astro';
+import { raizIdioma, textos, type Idioma } from '../i18n';
+import { obtenerCiudades, obtenerRestaurantes } from '../lib/datos';
+import { CONFIG } from '../config';
+
+interface Props {
+  idioma: Idioma;
+}
+const { idioma } = Astro.props;
+const t = textos(idioma);
+const tc = t.correcciones;
+const raiz = raizIdioma(import.meta.env.BASE_URL, idioma);
+const clave = CONFIG.web3formsClave;
+const restaurantes = obtenerRestaurantes(idioma);
+// Locales agrupados por ciudad, para que la lista sea manejable
+const grupos = obtenerCiudades().map((c) => ({
+  nombre: c.nombre,
+  sitios: restaurantes
+    .filter((r) => r.ciudad === c.id)
+    .sort((a, b) => a.nombre.localeCompare(b.nombre, idioma)),
+}));
+// Sin JavaScript, Web3Forms redirige aquí tras enviar
+const vuelta = new URL(`${raiz}correcciones/?enviado=1`, Astro.site).href;
+// Textos que necesita el script del navegador
+const textosScript = {
+  enviar: tc.enviar,
+  enviando: tc.enviando,
+  error: tc.error,
+  mensaje: tc.mensaje,
+  mensajeNuevo: tc.mensajeNuevo,
+  ejemplo: tc.ejemplo,
+  ejemploNuevo: tc.ejemploNuevo,
+  sitioNuevo: tc.sitioNuevo,
+  volverA: tc.volverA('{nombre}'),
+};
+---
+
+<Base idioma={idioma} titulo={tc.titulo} descripcion={tc.descripcion}>
+  <meta slot="head" name="robots" content="noindex" />
+  <div class="contenedor pagina">
+    <a class="volver" href={raiz} data-volver>{tc.volverGuia}</a>
+    <h1>{tc.encabezado}</h1>
+
+    {
+      !clave ? (
+        <p class="entradilla">{tc.inactivo}</p>
+      ) : (
+        <>
+          <p class="entradilla">{tc.intro}</p>
+
+          <div class="gracias" data-gracias hidden>
+            <h2 tabindex="-1">{tc.graciasTitulo}</h2>
+            <p>{tc.graciasTexto}</p>
+            <p>
+              <a class="boton" href={raiz} data-volver>
+                {tc.volverGuia}
+              </a>
+            </p>
+          </div>
+
+          <form
+            class="formulario"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            data-formulario
+            data-textos={JSON.stringify(textosScript)}
+            data-raiz={raiz}
+          >
+            <input type="hidden" name="access_key" value={clave} />
+            <input type="hidden" name="subject" value="O Grelo: corrección" />
+            <input type="hidden" name="from_name" value="O Grelo" />
+            <input type="hidden" name="redirect" value={vuelta} />
+            <input type="hidden" name="Idioma" value={t.nombreIdioma} />
+            {/* Trampa para bots: las personas no la ven ni la marcan */}
+            <input type="checkbox" name="botcheck" class="visualmente-oculto" tabindex="-1" autocomplete="off" />
+
+            <label class="campo">
+              <span>{tc.local}</span>
+              <select name="Local" required data-local>
+                <option value="">{tc.elige}</option>
+                <option value="nuevo">{tc.nuevo}</option>
+                {
+                  grupos.map((g) => (
+                    <optgroup label={g.nombre}>
+                      {g.sitios.map((r) => (
+                        <option value={`${r.nombre} (${g.nombre})`} data-id={r.id} data-nombre={r.nombre}>
+                          {r.nombre}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))
+                }
+              </select>
+            </label>
+
+            <fieldset class="campo" data-tipos>
+              <legend>{tc.queCambia}</legend>
+              <div class="opciones">
+                {
+                  tc.tipos.map((tipo) => (
+                    <label class="opcion">
+                      <input type="checkbox" name="Qué ha cambiado" value={tipo} />
+                      {tipo}
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+
+            <label class="campo">
+              <span data-etiqueta-mensaje>{tc.mensaje}</span>
+              <textarea name="Mensaje" rows="6" required maxlength="3000" placeholder={tc.ejemplo} data-mensaje></textarea>
+            </label>
+
+            <label class="campo">
+              <span>{tc.correo}</span>
+              <input type="email" name="email" autocomplete="email" />
+            </label>
+
+            <p class="error" role="alert" data-error hidden></p>
+            <button type="submit" class="boton boton--principal" data-enviar>{tc.enviar}</button>
+            <p class="letra-pequena">{tc.privacidad}</p>
+          </form>
+        </>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-formulario]');
+  const gracias = document.querySelector<HTMLElement>('[data-gracias]');
+
+  if (form && gracias) {
+    const tx = JSON.parse(form.dataset.textos!) as Record<string, string>;
+    const local = form.querySelector<HTMLSelectElement>('[data-local]')!;
+    const tipos = form.querySelector<HTMLElement>('[data-tipos]')!;
+    const etiqueta = form.querySelector<HTMLElement>('[data-etiqueta-mensaje]')!;
+    const mensaje = form.querySelector<HTMLTextAreaElement>('[data-mensaje]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const enviar = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
+    const params = new URLSearchParams(location.search);
+
+    const mostrarGracias = () => {
+      form.hidden = true;
+      gracias.hidden = false;
+      gracias.querySelector<HTMLElement>('h2')?.focus();
+    };
+    if (params.get('enviado') === '1') mostrarGracias();
+
+    // Si viene de una ficha (?local=id), la preselecciona y el enlace de vuelta lleva a esa ficha
+    const id = params.get('local');
+    const opcion = id ? local.querySelector<HTMLOptionElement>(`option[data-id="${CSS.escape(id)}"]`) : null;
+    if (opcion) {
+      opcion.selected = true;
+      const ficha = `${form.dataset.raiz}restaurante/${id}/`;
+      document.querySelectorAll<HTMLAnchorElement>('[data-volver]').forEach((a) => {
+        a.href = ficha;
+        a.textContent = tx.volverA.replace('{nombre}', opcion.dataset.nombre ?? '');
+      });
+    }
+
+    // Para un sitio nuevo, la lista de cambios no aplica y se piden otros datos
+    const ajustar = () => {
+      const nuevo = local.value === 'nuevo';
+      tipos.hidden = nuevo;
+      etiqueta.textContent = nuevo ? tx.mensajeNuevo : tx.mensaje;
+      mensaje.placeholder = nuevo ? tx.ejemploNuevo : tx.ejemplo;
+    };
+    local.addEventListener('change', ajustar);
+    ajustar();
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      enviar.disabled = true;
+      enviar.textContent = tx.enviando;
+
+      const nuevo = local.value === 'nuevo';
+      const datos = new FormData(form);
+      const cambios = datos.getAll('Qué ha cambiado').join(', ');
+      datos.delete('Qué ha cambiado');
+      if (cambios && !nuevo) datos.set('Qué ha cambiado', cambios);
+      datos.delete('redirect');
+      if (nuevo) datos.set('Local', tx.sitioNuevo);
+      datos.set('subject', `O Grelo: ${nuevo ? tx.sitioNuevo : local.value}`);
+
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: datos });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message || `HTTP ${res.status}`);
+        mostrarGracias();
+      } catch {
+        error.textContent = tx.error;
+        error.hidden = false;
+        enviar.disabled = false;
+        enviar.textContent = tx.enviar;
+      }
+    });
+  }
+</script>
+
+<style>
+  .pagina {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    max-width: 46rem;
+  }
+  .volver {
+    font-weight: 600;
+  }
+  h1 {
+    margin-top: 1rem;
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  .entradilla {
+    margin: 0.75rem 0 1.5rem;
+    font-size: 1.1rem;
+    color: var(--tinta-suave);
+  }
+  .formulario,
+  .gracias {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    background: var(--papel);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+  }
+  .formulario[hidden],
+  .gracias[hidden],
+  .campo[hidden] {
+    display: none;
+  }
+  .gracias h2 {
+    font-size: 1.4rem;
+  }
+  /* Recibe el foco por código para que los lectores de pantalla anuncien el mensaje */
+  .gracias h2:focus {
+    outline: none;
+  }
+  .campo {
+    display: grid;
+    gap: 0.4rem;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .campo > span,
+  legend {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tinta-suave);
+    margin-bottom: 0.2rem;
+  }
+  select,
+  textarea,
+  input[type='email'] {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6em 0.8em;
+    font: inherit;
+    color: var(--tinta);
+    background: var(--granito);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radio-s);
+  }
+  select:focus,
+  textarea:focus,
+  input[type='email']:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 4px var(--acento-claro);
+  }
+  textarea {
+    resize: vertical;
+  }
+  .opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .opcion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45em;
+    min-height: 40px;
+    padding: 0.3em 0.85em;
+    border: 1.5px solid var(--linea);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .opcion:has(input:checked) {
+    border-color: var(--acento);
+    background: var(--acento-claro);
+  }
+  .opcion input {
+    accent-color: var(--acento);
+  }
+  .formulario .boton {
+    justify-self: start;
+  }
+  .error {
+    color: var(--xesta);
+    font-weight: 600;
+  }
+  .letra-pequena {
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
+  }
+</style>
