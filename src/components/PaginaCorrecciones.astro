@@ -14,12 +14,18 @@ const raiz = raizIdioma(import.meta.env.BASE_URL, idioma);
 const clave = CONFIG.web3formsClave;
 const restaurantes = obtenerRestaurantes(idioma);
 // Locales agrupados por ciudad, para que la lista sea manejable
-const grupos = obtenerCiudades().map((c) => ({
-  nombre: c.nombre,
-  sitios: restaurantes
-    .filter((r) => r.ciudad === c.id)
-    .sort((a, b) => a.nombre.localeCompare(b.nombre, idioma)),
-}));
+const grupos = obtenerCiudades().map((c) => {
+  const sitios = restaurantes.filter((r) => r.ciudad === c.id).sort((a, b) => a.nombre.localeCompare(b.nombre, idioma));
+  // Si un nombre se repite en la ciudad (cadenas con varios locales), se distingue por la calle
+  const repetido = (nombre: string) => sitios.filter((r) => r.nombre === nombre).length > 1;
+  return {
+    nombre: c.nombre,
+    sitios: sitios.map((r) => {
+      const calle = repetido(r.nombre) ? r.direccion.split(',')[0].trim() : null;
+      return { id: r.id, nombre: r.nombre, calle, valor: `${r.nombre}${calle ? ` – ${calle}` : ''} (${c.nombre})` };
+    }),
+  };
+});
 // Sin JavaScript, Web3Forms redirige aquí tras enviar
 const vuelta = new URL(`${raiz}correcciones/?enviado=1`, Astro.site).href;
 // Textos que necesita el script del navegador
@@ -33,6 +39,11 @@ const textosScript = {
   ejemploNuevo: tc.ejemploNuevo,
   sitioNuevo: tc.sitioNuevo,
   volverA: tc.volverA('{nombre}'),
+  nuevo: tc.nuevo,
+  sinCoincidencias: tc.sinCoincidencias,
+  eligeLocal: tc.eligeLocal,
+  nResultados: tc.nResultados(999),
+  unResultado: tc.nResultados(1),
 };
 ---
 
@@ -75,24 +86,41 @@ const textosScript = {
             {/* Trampa para bots: las personas no la ven ni la marcan */}
             <input type="checkbox" name="botcheck" class="visualmente-oculto" tabindex="-1" autocomplete="off" />
 
-            <label class="campo">
-              <span>{tc.local}</span>
-              <select name="Local" required data-local>
+            {/* Sin JavaScript, un desplegable normal; con JavaScript se sustituye por un buscador */}
+            <div class="campo campo-local">
+              <label id="etiqueta-local" for="local-select" data-etiqueta-local>{tc.local}</label>
+              <select id="local-select" name="Local" required data-local>
                 <option value="">{tc.elige}</option>
                 <option value="nuevo">{tc.nuevo}</option>
                 {
                   grupos.map((g) => (
                     <optgroup label={g.nombre}>
                       {g.sitios.map((r) => (
-                        <option value={`${r.nombre} (${g.nombre})`} data-id={r.id} data-nombre={r.nombre}>
-                          {r.nombre}
+                        <option value={r.valor} data-id={r.id} data-nombre={r.nombre} data-calle={r.calle}>
+                          {r.calle ? `${r.nombre} – ${r.calle}` : r.nombre}
                         </option>
                       ))}
                     </optgroup>
                   ))
                 }
               </select>
-            </label>
+              <div class="combo" data-combo hidden>
+                <input
+                  id="local-buscar"
+                  type="text"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="local-lista"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder={tc.buscarLocal}
+                  data-buscar
+                />
+                <ul id="local-lista" class="combo-lista" role="listbox" aria-labelledby="etiqueta-local" data-lista hidden></ul>
+                <p class="visualmente-oculto" aria-live="polite" data-anuncio></p>
+              </div>
+            </div>
 
             <fieldset class="campo" data-tipos>
               <legend>{tc.queCambia}</legend>
@@ -142,6 +170,112 @@ const textosScript = {
     const enviar = form.querySelector<HTMLButtonElement>('[data-enviar]')!;
     const params = new URLSearchParams(location.search);
 
+    // --- Buscador de locales (combobox ARIA) sobre el <select> original ---------------
+    const combo = form.querySelector<HTMLElement>('[data-combo]')!;
+    const buscar = form.querySelector<HTMLInputElement>('[data-buscar]')!;
+    const listaEl = form.querySelector<HTMLUListElement>('[data-lista]')!;
+    const anuncio = form.querySelector<HTMLElement>('[data-anuncio]')!;
+    const normalizar = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+    type Item = { valor: string; nombre: string; ciudad: string; calle: string; clave: string };
+    const items: Item[] = [...local.querySelectorAll<HTMLOptionElement>('option')]
+      .filter((o) => o.value && o.value !== 'nuevo')
+      .map((o) => {
+        const ciudad = (o.parentElement as HTMLOptGroupElement).label;
+        const nombre = o.dataset.nombre ?? o.text;
+        const calle = o.dataset.calle ?? '';
+        return { valor: o.value, nombre, ciudad, calle, clave: normalizar(`${nombre} ${ciudad} ${calle}`) };
+      });
+    const NUEVO: Item = { valor: 'nuevo', nombre: tx.nuevo, ciudad: '', calle: '', clave: '' };
+    let visibles: Item[] = [];
+    let activo = -1;
+
+    // Se activa el buscador: el <select> queda oculto y la validación la hace el script
+    local.hidden = true;
+    local.required = false;
+    combo.hidden = false;
+    form.querySelector<HTMLLabelElement>('[data-etiqueta-local]')!.htmlFor = 'local-buscar';
+
+    const textoDe = (it: Item) => (it.valor === 'nuevo' ? it.nombre : it.valor);
+
+    function pintarLista() {
+      const palabras = normalizar(buscar.value.trim()).split(/\s+/).filter(Boolean);
+      const coinciden = items.filter((it) => palabras.every((p) => it.clave.includes(p)));
+      visibles = [...coinciden, NUEVO];
+      activo = Math.min(activo, visibles.length - 1);
+      listaEl.replaceChildren(
+        ...(coinciden.length ? [] : [Object.assign(document.createElement('li'), { className: 'combo-vacio', textContent: tx.sinCoincidencias, role: 'presentation' })]),
+        ...visibles.map((it, i) => {
+          const li = document.createElement('li');
+          li.id = `local-op-${i}`;
+          li.setAttribute('role', 'option');
+          li.setAttribute('aria-selected', String(i === activo));
+          li.className = it.valor === 'nuevo' ? 'combo-op combo-op--nuevo' : 'combo-op';
+          const nombre = document.createElement('span');
+          nombre.textContent = it.nombre;
+          li.append(nombre);
+          if (it.ciudad) {
+            const c = document.createElement('span');
+            c.className = 'combo-ciudad';
+            c.textContent = it.calle ? `${it.calle} · ${it.ciudad}` : it.ciudad;
+            li.append(c);
+          }
+          // mousedown, no click: así el campo no pierde el foco antes de elegir
+          li.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            elegir(it);
+          });
+          return li;
+        }),
+      );
+      buscar.setAttribute('aria-activedescendant', activo >= 0 ? `local-op-${activo}` : '');
+      anuncio.textContent = coinciden.length === 1 ? tx.unResultado : tx.nResultados.replace('999', String(coinciden.length));
+    }
+    function abrir() {
+      listaEl.hidden = false;
+      buscar.setAttribute('aria-expanded', 'true');
+      pintarLista();
+    }
+    function cerrar() {
+      listaEl.hidden = true;
+      buscar.setAttribute('aria-expanded', 'false');
+      buscar.removeAttribute('aria-activedescendant');
+      activo = -1;
+    }
+    function mover(delta: number) {
+      if (listaEl.hidden) abrir();
+      activo = (activo + delta + visibles.length) % visibles.length;
+      pintarLista();
+      listaEl.querySelector(`#local-op-${activo}`)?.scrollIntoView({ block: 'nearest' });
+    }
+    function elegir(it: Item) {
+      local.value = it.valor;
+      buscar.value = textoDe(it);
+      buscar.classList.remove('invalido');
+      cerrar();
+      local.dispatchEvent(new Event('change'));
+    }
+
+    buscar.addEventListener('focus', abrir);
+    buscar.addEventListener('blur', cerrar);
+    buscar.addEventListener('input', () => {
+      // Si se escribe, la elección anterior deja de valer hasta elegir otra
+      if (local.value) {
+        local.value = '';
+        local.dispatchEvent(new Event('change'));
+      }
+      activo = 0;
+      abrir();
+    });
+    buscar.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown') mover(1);
+      else if (e.key === 'ArrowUp') mover(-1);
+      else if (e.key === 'Enter') {
+        if (!listaEl.hidden && activo >= 0) elegir(visibles[activo]);
+      } else if (e.key === 'Escape') cerrar();
+      else return;
+      e.preventDefault();
+    });
+
     const mostrarGracias = () => {
       form.hidden = true;
       gracias.hidden = false;
@@ -154,6 +288,7 @@ const textosScript = {
     const opcion = id ? local.querySelector<HTMLOptionElement>(`option[data-id="${CSS.escape(id)}"]`) : null;
     if (opcion) {
       opcion.selected = true;
+      buscar.value = opcion.value;
       const ficha = `${form.dataset.raiz}restaurante/${id}/`;
       document.querySelectorAll<HTMLAnchorElement>('[data-volver]').forEach((a) => {
         a.href = ficha;
@@ -174,6 +309,13 @@ const textosScript = {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       error.hidden = true;
+      if (!local.value) {
+        error.textContent = tx.eligeLocal;
+        error.hidden = false;
+        buscar.classList.add('invalido');
+        buscar.focus();
+        return;
+      }
       enviar.disabled = true;
       enviar.textContent = tx.enviando;
 
@@ -279,6 +421,83 @@ const textosScript = {
   }
   textarea {
     resize: vertical;
+  }
+  .campo-local > label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--tinta-suave);
+    margin-bottom: 0.2rem;
+  }
+  .combo {
+    position: relative;
+  }
+  .combo[hidden],
+  .combo-lista[hidden],
+  select[hidden] {
+    display: none;
+  }
+  .combo input {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6em 0.8em;
+    font: inherit;
+    color: var(--tinta);
+    background: var(--granito);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radio-s);
+  }
+  .combo input:focus {
+    outline: none;
+    border-color: var(--acento);
+    box-shadow: 0 0 0 4px var(--acento-claro);
+  }
+  .combo input.invalido {
+    border-color: var(--xesta);
+  }
+  .combo-lista {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: min(20rem, 50vh);
+    overflow-y: auto;
+    margin: 0;
+    padding: 0.3rem;
+    list-style: none;
+    background: var(--papel);
+    border: 1.5px solid var(--linea);
+    border-radius: var(--radio-s);
+    box-shadow: var(--sombra);
+  }
+  .combo-lista :global(.combo-op) {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.55em 0.7em;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .combo-lista :global(.combo-op:hover),
+  .combo-lista :global(.combo-op[aria-selected='true']) {
+    background: var(--acento-claro);
+  }
+  .combo-lista :global(.combo-ciudad) {
+    font-size: 0.85rem;
+    color: var(--tinta-suave);
+    white-space: nowrap;
+  }
+  .combo-lista :global(.combo-op--nuevo) {
+    margin-top: 0.25rem;
+    border-top: 1px solid var(--linea);
+    border-radius: 0 0 8px 8px;
+    font-weight: 600;
+    color: var(--acento);
+  }
+  .combo-lista :global(.combo-vacio) {
+    padding: 0.55em 0.7em;
+    color: var(--tinta-suave);
   }
   .opciones {
     display: flex;
