@@ -40,5 +40,41 @@
     "provincia": "Lugo",
     "centro": { "lat": 43.0097, "lng": -7.5567 },
     "gtfs": null
+  },
+  "ares": {
+    "nombre": "Ares",
+    "provincia": "A Coruña",
+    "centro": { "lat": 43.4297, "lng": -8.2425 },
+    "gtfs": null
+  },
+  "monforte-de-lemos": {
+    "nombre": "Monforte de Lemos",
+    "provincia": "Lugo",
+    "centro": { "lat": 42.5218, "lng": -7.5141 },
+    "gtfs": null
+  },
+  "ribadeo": {
+    "nombre": "Ribadeo",
+    "provincia": "Lugo",
+    "centro": { "lat": 43.5367, "lng": -7.0406 },
+    "gtfs": null
+  },
+  "viveiro": {
+    "nombre": "Viveiro",
+    "provincia": "Lugo",
+    "centro": { "lat": 43.662, "lng": -7.5946 },
+    "gtfs": null
+  },
+  "allariz": {
+    "nombre": "Allariz",
+    "provincia": "Ourense",
+    "centro": { "lat": 42.1906, "lng": -7.8017 },
+    "gtfs": null
+  },
+  "cangas": {
+    "nombre": "Cangas",
+    "provincia": "Pontevedra",
+    "centro": { "lat": 42.2642, "lng": -8.7819 },
+    "gtfs": null
   }
 }
