@@ -2534,32 +2534,6 @@
     "resumen": "Cocina gallega de fusión con platos veganos en la carta, como woks con setas, tofu o pollo vegetal. Algunas opiniones dicen que no siempre tienen disponible todo lo vegano."
   },
   {
-    "id": "luscofusco-ourense",
-    "nombre": "Luscofusco",
-    "ciudad": "ourense",
-    "dieta": "vegano",
-    "cocina": ["tapas", "hamburguesas", "bar"],
-    "barrio": null,
-    "coords": { "lat": 42.333709, "lng": -7.863098, "exactas": false },
-    "telefono": null,
-    "web": null,
-    "carta": null,
-    "precio": 1,
-    "precioNota": null,
-    "horario": {
-      "mar": [["20:00", "02:00"]], "mie": [["20:00", "02:00"]], "jue": [["20:00", "02:00"]],
-      "vie": [["20:00", "02:00"]], "sab": [["20:00", "02:00"]]
-    },
-    "destacados": ["Hamburguesa de lentejas", "Choripán vegano", "Falafel"],
-    "servicios": [],
-    "valoraciones": [{ "fuente": "HappyCow", "nota": 4.9, "max": 5, "resenas": 10 }],
-    "enlaces": { "happycow": "https://www.happycow.net/reviews/luscofusco-ourense-118535" },
-    "borrador": true,
-    "direccion": "Rúa da Liberdade, 9, Ourense",
-    "verificado": "2026-12",
-    "resumen": "Taberna 100 % vegana en la zona de vinos del casco viejo. Hamburguesas, bocadillos, falafel y queso vegano de anacardos, con cerveza artesana. Solo abre por la noche."
-  },
-  {
     "id": "meson-o-pescador-ares",
     "nombre": "Mesón O'Pescador",
     "ciudad": "ares",
