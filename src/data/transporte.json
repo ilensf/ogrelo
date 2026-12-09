@@ -1,6 +1,6 @@
 {
   "_info": "Generado por `npm run data:transporte`. No editar a mano.",
-  "generado": "2026-12-08T23:21:54.653Z",
+  "generado": "2026-12-09T01:22:49.150Z",
   "fuentes": {
     "a-coruna": "GTFS de la Compañía de Tranvías de La Coruña",
     "ourense": "GTFS del bus urbano de Ourense (Avanza)",
@@ -41,56 +41,6 @@
         }
       ],
       "lineas": [
-        "3A",
-        "4",
-        "5",
-        "6",
-        "6A",
-        "7",
-        "11",
-        "17",
-        "BUH"
-      ]
-    },
-    "magpies-coven": {
-      "paradas": [
-        {
-          "nombre": "Orillamar, 42",
-          "distancia": 109,
-          "lineas": [
-            "3",
-            "4",
-            "5",
-            "6",
-            "6A",
-            "7",
-            "17",
-            "BUH"
-          ]
-        },
-        {
-          "nombre": "Baltasar Pardal",
-          "distancia": 123,
-          "lineas": [
-            "3A",
-            "17"
-          ]
-        },
-        {
-          "nombre": "Pza. de España, 24",
-          "distancia": 174,
-          "lineas": [
-            "4",
-            "5",
-            "6",
-            "6A",
-            "7",
-            "11"
-          ]
-        }
-      ],
-      "lineas": [
-        "3",
         "3A",
         "4",
         "5",
@@ -847,7 +797,7 @@
       "paradas": [
         {
           "nombre": "Av. Monelos, Torre 8",
-          "distancia": 57,
+          "distancia": 20,
           "lineas": [
             "4",
             "12A",
@@ -856,7 +806,7 @@
         },
         {
           "nombre": "Av. de Monelos, 45",
-          "distancia": 110,
+          "distancia": 63,
           "lineas": [
             "1",
             "4",
@@ -865,11 +815,12 @@
           ]
         },
         {
-          "nombre": "S.Madariaga, mercado",
-          "distancia": 234,
+          "nombre": "S.Madariaga,gasolin.",
+          "distancia": 214,
           "lineas": [
             "1A",
-            "12A"
+            "12A",
+            "BUH"
           ]
         }
       ],
@@ -1647,96 +1598,6 @@
           "lineas": [
             "5",
             "21"
-          ]
-        }
-      ],
-      "lineas": [
-        "1",
-        "2",
-        "3",
-        "4",
-        "5",
-        "6A",
-        "6B",
-        "7",
-        "9",
-        "10",
-        "11A",
-        "11B",
-        "12",
-        "13A",
-        "13B",
-        "14",
-        "15",
-        "16",
-        "18",
-        "19",
-        "20",
-        "21",
-        "22",
-        "23",
-        "25A",
-        "25B",
-        "26",
-        "27",
-        "33",
-        "212",
-        "C17",
-        "COB",
-        "ESP"
-      ]
-    },
-    "o-cogumelo-ourense": {
-      "paradas": [
-        {
-          "nombre": "PRAZA DO FERRO",
-          "distancia": 65,
-          "lineas": [
-            "19"
-          ]
-        },
-        {
-          "nombre": "ALAMEDA",
-          "distancia": 236,
-          "lineas": [
-            "1",
-            "2",
-            "3",
-            "4",
-            "6A",
-            "6B",
-            "7",
-            "9",
-            "10",
-            "11A",
-            "11B",
-            "12",
-            "13A",
-            "13B",
-            "14",
-            "15",
-            "16",
-            "18",
-            "20",
-            "21",
-            "22",
-            "23",
-            "25A",
-            "25B",
-            "26",
-            "27",
-            "33",
-            "212",
-            "C17",
-            "COB",
-            "ESP"
-          ]
-        },
-        {
-          "nombre": "AVDA. BOS AIRES Nº 30",
-          "distancia": 353,
-          "lineas": [
-            "5"
           ]
         }
       ],
@@ -3059,75 +2920,6 @@
         "N1"
       ]
     },
-    "ramen-king-vigo": {
-      "paradas": [
-        {
-          "nombre": "Avda. da Gran Vía  185",
-          "distancia": 71,
-          "lineas": [
-            "6",
-            "7",
-            "11",
-            "13",
-            "15A",
-            "15C",
-            "16",
-            "23",
-            "29",
-            "A",
-            "C3d",
-            "C3i",
-            "H2"
-          ]
-        },
-        {
-          "nombre": "Avda. da Gran Vía  176",
-          "distancia": 150,
-          "lineas": [
-            "12B",
-            "13",
-            "15A",
-            "15B",
-            "15C",
-            "23",
-            "29",
-            "A",
-            "C3d",
-            "C3i",
-            "H2",
-            "PSA1",
-            "U2"
-          ]
-        },
-        {
-          "nombre": "Rúa do Pintor Laxeiro  4",
-          "distancia": 151,
-          "lineas": [
-            "C1"
-          ]
-        }
-      ],
-      "lineas": [
-        "6",
-        "7",
-        "11",
-        "12B",
-        "13",
-        "15A",
-        "15B",
-        "15C",
-        "16",
-        "23",
-        "29",
-        "A",
-        "C1",
-        "C3d",
-        "C3i",
-        "H2",
-        "PSA1",
-        "U2"
-      ]
-    },
     "la-urbana-vigo": {
       "paradas": [
         {
@@ -3670,6 +3462,274 @@
         "212",
         "C17",
         "CDO",
+        "COB",
+        "ESP"
+      ]
+    },
+    "rincon-de-alba-coruna": {
+      "paradas": [
+        {
+          "nombre": "Autoridade Portuaria",
+          "distancia": 171,
+          "lineas": [
+            "1",
+            "1A",
+            "2",
+            "2A",
+            "3",
+            "5",
+            "7",
+            "17",
+            "23",
+            "23A"
+          ]
+        },
+        {
+          "nombre": "Av.Mariña,T.Rosalía",
+          "distancia": 175,
+          "lineas": [
+            "1",
+            "1A",
+            "2",
+            "2A",
+            "3A",
+            "17",
+            "23",
+            "23A"
+          ]
+        },
+        {
+          "nombre": "Panadeiras, Museo",
+          "distancia": 212,
+          "lineas": [
+            "4",
+            "5",
+            "6",
+            "6A",
+            "7",
+            "11"
+          ]
+        }
+      ],
+      "lineas": [
+        "1",
+        "1A",
+        "2",
+        "2A",
+        "3",
+        "3A",
+        "4",
+        "5",
+        "6",
+        "6A",
+        "7",
+        "11",
+        "17",
+        "23",
+        "23A"
+      ]
+    },
+    "miss-maruja-coruna": {
+      "paradas": [
+        {
+          "nombre": "Rúa Hospital,Zalaeta",
+          "distancia": 174,
+          "lineas": [
+            "4",
+            "6",
+            "6A",
+            "BUH"
+          ]
+        },
+        {
+          "nombre": "P.Marítimo,Surfistas",
+          "distancia": 198,
+          "lineas": [
+            "3"
+          ]
+        },
+        {
+          "nombre": "P.Marítimo,Salesiano",
+          "distancia": 216,
+          "lineas": [
+            "3A",
+            "11"
+          ]
+        }
+      ],
+      "lineas": [
+        "3",
+        "3A",
+        "4",
+        "6",
+        "6A",
+        "11",
+        "BUH"
+      ]
+    },
+    "paparrua-vigo": {
+      "paradas": [
+        {
+          "nombre": "Estación Marítima",
+          "distancia": 85,
+          "lineas": [
+            "TUR"
+          ]
+        },
+        {
+          "nombre": "Praza de Compostela (fronte 35)",
+          "distancia": 114,
+          "lineas": [
+            "4A",
+            "5A",
+            "5B",
+            "6",
+            "9B",
+            "10",
+            "11",
+            "15A",
+            "15B",
+            "15C",
+            "28",
+            "A",
+            "C3d",
+            "C3i",
+            "H1",
+            "N1",
+            "N4"
+          ]
+        },
+        {
+          "nombre": "Rúa de Cánovas del Castillo  18",
+          "distancia": 132,
+          "lineas": [
+            "5A",
+            "9B",
+            "10",
+            "15A",
+            "15B",
+            "15C",
+            "23",
+            "28",
+            "A",
+            "C1",
+            "C3d",
+            "C3i",
+            "N4"
+          ]
+        }
+      ],
+      "lineas": [
+        "4A",
+        "5A",
+        "5B",
+        "6",
+        "9B",
+        "10",
+        "11",
+        "15A",
+        "15B",
+        "15C",
+        "23",
+        "28",
+        "A",
+        "C1",
+        "C3d",
+        "C3i",
+        "H1",
+        "N1",
+        "N4",
+        "TUR"
+      ]
+    },
+    "luscofusco-ourense": {
+      "paradas": [
+        {
+          "nombre": "PEÑA TREVINCA-EST. DE SAN FRANCISCO",
+          "distancia": 173,
+          "lineas": [
+            "11A",
+            "11B",
+            "212",
+            "C17"
+          ]
+        },
+        {
+          "nombre": "PRAZA MAIOR",
+          "distancia": 235,
+          "lineas": [
+            "19"
+          ]
+        },
+        {
+          "nombre": "XARDIN POSIO",
+          "distancia": 246,
+          "lineas": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "6A",
+            "6B",
+            "7",
+            "9",
+            "10",
+            "11A",
+            "11B",
+            "12",
+            "13A",
+            "13B",
+            "14",
+            "15",
+            "16",
+            "18",
+            "20",
+            "21",
+            "22",
+            "23",
+            "25A",
+            "25B",
+            "26",
+            "27",
+            "33",
+            "212",
+            "C17",
+            "COB",
+            "ESP"
+          ]
+        }
+      ],
+      "lineas": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "6A",
+        "6B",
+        "7",
+        "9",
+        "10",
+        "11A",
+        "11B",
+        "12",
+        "13A",
+        "13B",
+        "14",
+        "15",
+        "16",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "25A",
+        "25B",
+        "26",
+        "27",
+        "33",
+        "212",
+        "C17",
         "COB",
         "ESP"
       ]

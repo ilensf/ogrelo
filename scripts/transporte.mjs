@@ -132,7 +132,10 @@ const salida = {
   _info: 'Generado por `npm run data:transporte`. No editar a mano.',
   generado: new Date().toISOString(),
   fuentes: { ...anterior.fuentes },
-  restaurantes: { ...anterior.restaurantes },
+  // Se conservan los datos anteriores (por si falla una descarga), salvo los de locales que ya no existen
+  restaurantes: Object.fromEntries(
+    Object.entries(anterior.restaurantes).filter(([id]) => restaurantes.some((r) => r.id === id)),
+  ),
 };
 
 for (const [id, ciudad] of Object.entries(ciudades)) {
