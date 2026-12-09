@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Directorio from './Directorio.vue';
+import OtrosDirectorio from './OtrosDirectorio.astro';
 import { raizIdioma, textos, type Idioma } from '../i18n';
 import { esTienda } from '../lib/etiquetas';
 import { obtenerCiudades, obtenerRestaurantes } from '../lib/datos';
@@ -43,45 +44,10 @@ const encabezado = nombreCiudad ? t.ciudad.encabezado(lugar) : t.portada.encabez
           )
         }
       </div>
-      <div slot="pie" class="pie-panel">
-        <section class="otros">
-          <h2>{t.portada.guiaTitulo}</h2>
-          <p>{nombreCiudad ? t.ciudad.resumen(lugar, restaurantes.length, puros) : t.portada.guiaTexto(restaurantes.length, ciudades.length)}</p>
-          {
-            !nombreCiudad && (
-              <>
-                <h3>{t.portada.explorar}</h3>
-                <ul>
-                  {ciudades.map((c) => (
-                    <li>
-                      <a href={`${raiz}${c.id}/`}>{c.nombre}</a>
-                      <span>{t.portada.nSitios(c.total)}</span>
-                    </li>
-                  ))}
-                </ul>
-              </>
-            )
-          }
-        </section>
-        {
-          tiendas.length > 0 && (
-            <section class="otros">
-              <h2>{t.portada.tiendasTitulo}</h2>
-              <p>{t.portada.tiendasTexto}</p>
-              <ul>
-                {tiendas.map((r) => (
-                  <li>
-                    <a href={`${raiz}restaurante/${r.id}/`}>{r.nombre}</a>
-                    <span>{ciudadActual ? r.direccion.split(',')[0] : r.ciudadNombre}</span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )
-        }
-      </div>
+      <OtrosDirectorio slot="pie" variante="panel" idioma={idioma} raiz={raiz} ciudades={ciudades} ciudadActual={ciudadActual} nombreCiudad={nombreCiudad} lugar={lugar} numRestaurantes={restaurantes.length} puros={puros} tiendas={tiendas} />
     </Directorio>
   </div>
+  <OtrosDirectorio variante="pagina" idioma={idioma} raiz={raiz} ciudades={ciudades} ciudadActual={ciudadActual} nombreCiudad={nombreCiudad} lugar={lugar} numRestaurantes={restaurantes.length} puros={puros} tiendas={tiendas} />
 </Base>
 
 <style>
@@ -131,43 +97,40 @@ const encabezado = nombreCiudad ? t.ciudad.encabezado(lugar) : t.portada.encabez
     color: var(--acento);
     font-weight: 600;
   }
-  .pie-panel {
-    display: grid;
-    gap: 1.5rem;
-    margin-top: 1rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--linea);
-  }
-  .otros h2 {
-    font-size: 1.1rem;
-    letter-spacing: -0.02em;
-  }
-  .otros p {
-    margin: 0.3rem 0 0.8rem;
-    font-size: 0.92rem;
-    color: var(--tinta-suave);
-  }
-  .otros h3 {
-    margin: 1rem 0 0.5rem;
-    font-size: 0.95rem;
-  }
-  .otros ul {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
-    gap: 0.5rem 1rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.92rem;
-  }
-  .otros li span {
-    display: block;
-    font-size: 0.82rem;
-    color: var(--tinta-suave);
-  }
   @media (max-width: 959px) {
     .subtitulo {
       display: none;
+    }
+  }
+  /* En pantallas anchas, la disposición de siempre: encabezado arriba, lista y mapa lado a lado */
+  @media (min-width: 960px) {
+    .app {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem 28px;
+      height: calc(100dvh - var(--alto-cabecera));
+      min-height: 560px;
+    }
+    .cabecera-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 1.25rem;
+    }
+    h1 {
+      font-size: clamp(1.3rem, 3.2vw, 2rem);
+      line-height: 1.1;
+      letter-spacing: -0.035em;
+    }
+    .subtitulo {
+      font-size: 1rem;
+    }
+    .ciudades {
+      flex-basis: 100%;
+      margin: 0.45rem 0 0.65rem;
+    }
+    .ciudades a {
+      font-size: 0.92rem;
     }
   }
 </style>

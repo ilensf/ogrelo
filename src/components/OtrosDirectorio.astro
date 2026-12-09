@@ -1,0 +1,132 @@
+---
+import type { Idioma } from '../i18n';
+import { textos } from '../i18n';
+import type { RestauranteVista } from '../lib/tipos';
+
+interface Props {
+  idioma: Idioma;
+  raiz: string;
+  ciudades: { id: string; nombre: string; total: number }[];
+  ciudadActual?: string;
+  nombreCiudad?: string;
+  lugar: string;
+  numRestaurantes: number;
+  puros: number;
+  tiendas: RestauranteVista[];
+  /** «panel»: dentro de la hoja del móvil; «pagina»: bajo el directorio en pantallas anchas. */
+  variante: 'panel' | 'pagina';
+}
+const { idioma, raiz, ciudades, ciudadActual, nombreCiudad, lugar, numRestaurantes, puros, tiendas, variante } = Astro.props;
+const t = textos(idioma);
+---
+
+<div class:list={['otros-directorio', `otros-directorio--${variante}`]}>
+  <section class:list={['otros', { contenedor: variante === 'pagina' }]}>
+    <h2>{t.portada.guiaTitulo}</h2>
+    <p>{nombreCiudad ? t.ciudad.resumen(lugar, numRestaurantes, puros) : t.portada.guiaTexto(numRestaurantes, ciudades.length)}</p>
+    {
+      !nombreCiudad && (
+        <>
+          <h3>{t.portada.explorar}</h3>
+          <ul>
+            {ciudades.map((c) => (
+              <li>
+                <a href={`${raiz}${c.id}/`}>{c.nombre}</a>
+                <span>{t.portada.nSitios(c.total)}</span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )
+    }
+  </section>
+  {
+    tiendas.length > 0 && (
+      <section class:list={['otros', { contenedor: variante === 'pagina' }]}>
+        <h2>{t.portada.tiendasTitulo}</h2>
+        <p>{t.portada.tiendasTexto}</p>
+        <ul>
+          {tiendas.map((r) => (
+            <li>
+              <a href={`${raiz}restaurante/${r.id}/`}>{r.nombre}</a>
+              <span>{ciudadActual ? r.direccion.split(',')[0] : r.ciudadNombre}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</div>
+
+<style>
+  /* Cada copia se ve solo en su tamaño de pantalla; la otra queda oculta también para lectores de pantalla */
+  .otros-directorio--panel {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
+  }
+  .otros-directorio--pagina {
+    display: none;
+  }
+  @media (min-width: 960px) {
+    .otros-directorio--panel {
+      display: none;
+    }
+    .otros-directorio--pagina {
+      display: block;
+    }
+  }
+  .otros h2 {
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
+  .otros p {
+    margin: 0.3rem 0 0.8rem;
+    font-size: 0.92rem;
+    color: var(--tinta-suave);
+  }
+  .otros h3 {
+    margin: 1rem 0 0.5rem;
+    font-size: 0.95rem;
+  }
+  .otros ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+  .otros li span {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--tinta-suave);
+  }
+  /* Bajo el directorio, como en la portada de siempre */
+  .otros-directorio--pagina .otros {
+    padding-top: 2rem;
+    padding-bottom: 2.5rem;
+  }
+  .otros-directorio--pagina h2 {
+    font-size: 1.25rem;
+  }
+  .otros-directorio--pagina p {
+    margin: 0.3rem 0 1rem;
+    font-size: 1rem;
+  }
+  .otros-directorio--pagina h3 {
+    margin: 1.25rem 0 0.6rem;
+    font-size: 1rem;
+  }
+  .otros-directorio--pagina ul {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 0.6rem 1.5rem;
+    font-size: 1rem;
+  }
+  .otros-directorio--pagina li span {
+    font-size: 0.88rem;
+  }
+</style>

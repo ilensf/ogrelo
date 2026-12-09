@@ -61,7 +61,7 @@ const datosEstructurados = {
     r.coords && (
       <div class="ficha-mapa">
         <Mapa
-          client:load
+          client:media="(max-width: 959px)"
           idioma={idioma}
           aPantalla
           margen={{ arriba: 64, derecha: 0, abajo: 24, izquierda: 0 }}
@@ -72,7 +72,7 @@ const datosEstructurados = {
       </div>
     )
   }
-  <div class:list={['ficha', `d-${r.dieta}`, { contenedor: !r.coords }]}>
+  <div class:list={['contenedor', 'ficha', `d-${r.dieta}`]}>
     <a class="volver" href={`${raiz}${r.ciudad}/${tienda ? '?tipo=tiendas' : ''}`}>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 11H7.800l5.600-5.600L12 4l-8 8 8 8 1.400-1.400L7.800 13H20z" /></svg>
       {tienda ? t.ficha.volverTienda(lugar) : t.ficha.volver(lugar)}
@@ -235,7 +235,25 @@ const datosEstructurados = {
       <section class="bloque bloque--ancho bloque--mapa">
         <h2>{t.ficha.dondeEsta}</h2>
         <p>{r.direccion}</p>
-        {r.coords ? !r.coords.exactas && <p class="tenue">{t.ficha.aproximada}</p> : <p class="tenue">{t.ficha.sinMapa}</p>}
+        {
+          r.coords ? (
+            <>
+              {/* En pantallas anchas el mapa va aquí; en móvil ya está arriba, a lo ancho */}
+              <div class="mini-mapa">
+                <Mapa
+                  client:media="(min-width: 960px)"
+                  idioma={idioma}
+                  puntos={[{ id: r.id, nombre: r.nombre, dieta: r.dieta, lat: r.coords.lat, lng: r.coords.lng, exactas: r.coords.exactas }]}
+                  resaltado={r.id}
+                  zoom={16}
+                />
+              </div>
+              {!r.coords.exactas && <p class="tenue">{t.ficha.aproximada}</p>}
+            </>
+          ) : (
+            <p class="tenue">{t.ficha.sinMapa}</p>
+          )
+        }
       </section>
     </div>
 
@@ -269,43 +287,38 @@ const datosEstructurados = {
   .ficha {
     padding-top: 1.5rem;
   }
-  /* Mapa primero: arriba en móvil, fijo a la derecha en pantallas anchas */
+  /* Móvil: mapa primero, arriba, y la ficha sube encima como una hoja.
+     En pantallas anchas, la ficha de siempre con el mapa en su bloque. */
   .ficha-mapa {
-    position: relative;
-    height: 42vh;
-    min-height: 260px;
+    display: none;
   }
-  .con-mapa .ficha {
-    position: relative;
-    margin-top: -24px;
-    padding: 1.25rem 16px 0;
-    background: var(--granito);
-    border-radius: 24px 24px 0 0;
-    box-shadow: 0 -6px 24px rgba(40, 35, 20, 0.12);
+  .mini-mapa {
+    height: 340px;
+    max-width: none;
   }
-  .con-mapa .rejilla {
-    grid-template-columns: minmax(0, 1fr);
+  .bloque--mapa {
+    justify-items: stretch;
   }
-  .con-mapa h1 {
-    font-size: clamp(2.1rem, 5vw, 3.2rem);
-  }
-  @media (min-width: 960px) {
-    .con-mapa {
-      display: grid;
-      grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+  @media (max-width: 959px) {
+    .ficha-mapa {
+      display: block;
+      position: relative;
+      height: 42vh;
+      min-height: 260px;
     }
-    .con-mapa .ficha-mapa {
-      order: 2;
-      position: sticky;
-      top: 0;
-      height: 100dvh;
+    .con-mapa .mini-mapa {
+      display: none;
     }
     .con-mapa .ficha {
-      order: 1;
-      margin-top: 0;
-      padding: 84px 32px 0;
-      border-radius: 0;
-      box-shadow: 1px 0 0 var(--linea);
+      position: relative;
+      margin-top: -24px;
+      padding: 1.25rem 16px 0;
+      background: var(--granito);
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -6px 24px rgba(40, 35, 20, 0.12);
+    }
+    .con-mapa h1 {
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
     }
   }
   .volver {

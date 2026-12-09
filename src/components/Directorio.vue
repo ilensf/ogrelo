@@ -30,8 +30,9 @@ const servicios = ref<Servicio[]>([]);
 const soloAbiertos = ref(false);
 
 // --- Panel sobre el mapa ------------------------------------------------------
-// En pantallas anchas la lista flota a la izquierda del mapa. En móvil es una hoja
-// que se arrastra desde abajo entre tres alturas: solo asoma, media pantalla o casi entera.
+// En móvil el mapa ocupa la pantalla y la lista es una hoja que se arrastra desde abajo
+// entre tres alturas: solo asoma, media pantalla o casi entera. En pantallas anchas,
+// lista y mapa van lado a lado, sin hoja.
 type AlturaHoja = 'baja' | 'media' | 'alta';
 const ANCHO_ESCRITORIO = 960;
 /** Lo que queda libre arriba para la cabecera flotante. */
@@ -55,7 +56,7 @@ const estiloPanel = computed(() => {
 });
 const margenMapa = computed<MargenMapa>(() =>
   ancho.value
-    ? { arriba: HUECO_CABECERA, derecha: 0, abajo: 0, izquierda: (panel.value?.offsetWidth ?? 420) + 16 }
+    ? { arriba: 0, derecha: 0, abajo: 0, izquierda: 0 }
     : { arriba: HUECO_CABECERA, derecha: 0, abajo: altoPanel.value, izquierda: 0 },
 );
 
@@ -110,6 +111,18 @@ const botonFiltros = ref<HTMLButtonElement | null>(null);
 const hojaEl = ref<HTMLElement | null>(null);
 const resaltado = ref<string | null>(null);
 const hojaAbierta = ref(false);
+/** En pantallas anchas el panel de filtros se abre bajo su botón, alineado a la derecha. */
+const posicionHoja = ref<Record<string, string> | undefined>();
+function alternarFiltros() {
+  const b = botonFiltros.value;
+  if (!hojaAbierta.value && ancho.value && b) {
+    const r = b.getBoundingClientRect();
+    posicionHoja.value = { top: `${r.bottom + scrollY + 8}px`, right: `${document.documentElement.clientWidth - r.right}px` };
+  } else if (!ancho.value) {
+    posicionHoja.value = undefined;
+  }
+  hojaAbierta.value = !hojaAbierta.value;
+}
 const orden = ref<Orden>('recomendado');
 const enfoque = ref<{ id: string; n: number } | null>(null);
 
@@ -407,7 +420,7 @@ onBeforeUnmount(() => {
             class="boton-filtros"
             :aria-expanded="hojaAbierta"
             aria-controls="hoja-filtros"
-            @click="hojaAbierta = !hojaAbierta"
+            @click="alternarFiltros"
           >
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3V5zm4 6h10v2H7v-2zm3 6h4v2h-4v-2z" /></svg>
             {{ t.directorio.filtros }}
@@ -508,19 +521,20 @@ onBeforeUnmount(() => {
             <button type="button" class="boton" @click="limpiar">{{ t.directorio.quitar }}</button>
           </li>
         </ol>
-        <p v-if="sinUbicar" class="nota-mapa">{{ t.directorio.sinUbicar(sinUbicar) }}</p>
+        <p v-if="sinUbicar" class="nota-mapa nota-mapa--movil">{{ t.directorio.sinUbicar(sinUbicar) }}</p>
         <slot name="pie" />
       </div>
     </div>
 
     <!-- El mapa va después de la lista: con el teclado se llega antes al buscador que a los marcadores -->
     <div id="mapa" class="panel-mapa">
-      <Mapa a-pantalla :leyenda="ancho" :margen="margenMapa" :puntos="puntos" :idioma="idioma" :resaltado="resaltado" :enfocar="enfoque" @seleccionar="seleccionarDesdeMapa" />
+      <Mapa :a-pantalla="!ancho" :leyenda="ancho" :margen="margenMapa" :puntos="puntos" :idioma="idioma" :resaltado="resaltado" :enfocar="enfoque" @seleccionar="seleccionarDesdeMapa" />
     </div>
+    <p v-if="sinUbicar" class="nota-mapa nota-mapa--ancho">{{ t.directorio.sinUbicar(sinUbicar) }}</p>
 
     <Teleport v-if="hojaAbierta" to="body">
       <div class="telon" @click="hojaAbierta = false"></div>
-      <div id="hoja-filtros" ref="hojaEl" class="hoja" role="dialog" :aria-label="t.directorio.masFiltros">
+      <div id="hoja-filtros" ref="hojaEl" class="hoja" :style="posicionHoja" role="dialog" :aria-label="t.directorio.masFiltros">
         <div class="hoja-cabecera">
           <h2>{{ t.directorio.filtros }}</h2>
           <button type="button" class="cerrar" :aria-label="t.directorio.cerrarFiltros" @click="hojaAbierta = false">
@@ -628,27 +642,79 @@ onBeforeUnmount(() => {
   scrollbar-width: thin;
   scrollbar-color: var(--linea) transparent;
 }
-/* En pantallas anchas, panel flotante a la izquierda */
+.nota-mapa--ancho {
+  display: none;
+}
+/* En pantallas anchas, la disposición de siempre: buscador y filtros arriba, lista y mapa
+   lado a lado. El panel y su zona desplazable se disuelven en la rejilla (display: contents). */
 @media (min-width: 960px) {
-  .panel {
-    top: 76px;
-    left: 16px;
-    bottom: 16px;
-    right: auto;
-    width: 420px;
-    border: 1px solid var(--linea);
-    border-radius: var(--radio);
-    box-shadow: var(--sombra-alta);
-    transition: none;
+  .directorio {
+    display: grid;
+    grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto minmax(0, 1fr) auto;
+    column-gap: 1rem;
   }
-  .asa {
+  .panel,
+  .desplazable {
+    display: contents;
+  }
+  .asa,
+  .nota-mapa--movil {
     display: none;
   }
-  .panel-fijo {
-    padding: 1.1rem 1.1rem 0.75rem;
+  .directorio .panel-cabecera {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
-  .desplazable {
-    padding: 0.25rem 1.1rem 1.5rem;
+  .directorio .panel-fijo {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 0;
+  }
+  .directorio .barra {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 0.6rem;
+  }
+  .directorio .lista-cabecera {
+    grid-column: 1;
+    grid-row: 4;
+    margin-top: 0.75rem;
+  }
+  .directorio .aviso-ubicacion {
+    grid-column: 1;
+    grid-row: 5;
+  }
+  .directorio .lista {
+    grid-column: 1;
+    grid-row: 6;
+    min-height: 0;
+    overflow-y: auto;
+    margin-top: 0.5rem;
+    padding: 2px 4px 1rem 2px;
+    align-content: start;
+    scrollbar-width: thin;
+    scrollbar-color: var(--linea) transparent;
+    overscroll-behavior: contain;
+  }
+  .directorio .panel-mapa {
+    position: relative;
+    inset: auto;
+    grid-column: 2;
+    grid-row: 4 / 7;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .directorio .panel-mapa > :first-child {
+    flex: 1;
+    min-height: 0;
+  }
+  .directorio .nota-mapa--ancho {
+    display: block;
+    grid-column: 2;
+    grid-row: 7;
+    margin-top: 0.4rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -858,14 +924,13 @@ onBeforeUnmount(() => {
   .telon {
     background: transparent;
   }
-  /* Junto al panel de la lista, sobre el mapa */
+  /* Bajo el botón de filtros; top y right los pone el script */
   .hoja {
-    left: calc(16px + 420px + 12px);
-    right: auto;
+    position: absolute;
+    left: auto;
     bottom: auto;
-    top: 76px;
-    width: 420px;
-    max-height: calc(100dvh - 92px);
+    width: 440px;
+    max-height: none;
     border: 1px solid var(--linea);
     border-radius: var(--radio);
   }
