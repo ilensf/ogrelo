@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Mapa from './Mapa.vue';
 import Desplegable from './Desplegable.vue';
 import type { MargenMapa, PuntoMapa } from './Mapa.vue';
@@ -46,7 +46,7 @@ const arrastre = ref<number | null>(null);
 
 function alturasHoja(): Record<AlturaHoja, number> {
   const max = altoVentana.value - HUECO_CABECERA;
-  return { baja: Math.min(150, max), media: Math.round(altoVentana.value * 0.5), alta: max };
+  return { baja: Math.min(122, max), media: Math.round(altoVentana.value * 0.5), alta: max };
 }
 const estiloPanel = computed(() => {
   if (ancho.value) return undefined;
@@ -100,6 +100,14 @@ function medir() {
   altoVentana.value = panel.value?.parentElement?.clientHeight || innerHeight;
 }
 let observadorPanel: ResizeObserver | null = null;
+/** Si el foco entra en la lista con la hoja bajada, se sube para que se vea. */
+function subirSiBaja() {
+  if (!ancho.value && alturaHoja.value === 'baja') alturaHoja.value = 'media';
+}
+
+// El panel de filtros se monta en <body>: el foco entra en él al abrirlo y vuelve al botón al cerrarlo.
+const botonFiltros = ref<HTMLButtonElement | null>(null);
+const hojaEl = ref<HTMLElement | null>(null);
 const resaltado = ref<string | null>(null);
 const hojaAbierta = ref(false);
 const orden = ref<Orden>('recomendado');
@@ -324,6 +332,11 @@ function escribirUrl() {
 }
 
 onMounted(() => {
+  watch(hojaAbierta, async (abierta) => {
+    await nextTick();
+    if (abierta) hojaEl.value?.querySelector<HTMLElement>('.cerrar')?.focus();
+    else botonFiltros.value?.focus();
+  });
   medir();
   addEventListener('resize', medir);
   observadorPanel = new ResizeObserver(() => (altoPanel.value = panel.value?.offsetHeight ?? 0));
@@ -365,47 +378,46 @@ onBeforeUnmount(() => {
 
 <template>
   <section id="directorio" class="directorio" :data-altura="ancho ? undefined : alturaHoja">
-    <div id="mapa" class="panel-mapa">
-      <Mapa a-pantalla :leyenda="ancho" :margen="margenMapa" :puntos="puntos" :idioma="idioma" :resaltado="resaltado" :enfocar="enfoque" @seleccionar="seleccionarDesdeMapa" />
-    </div>
-
     <div ref="panel" class="panel" :class="{ arrastrando: arrastre !== null }" :style="estiloPanel">
       <button
         type="button"
         class="asa"
-        :aria-label="alturaHoja === 'alta' ? t.directorio.hojaBajar : t.directorio.hojaSubir"
         @pointerdown="asaPulsada"
         @pointermove="asaMovida"
         @pointerup="asaSoltada"
         @pointercancel="asaSoltada"
         @click="asaClic"
       >
-        <span aria-hidden="true"></span>
+        <span class="asa-barra" aria-hidden="true"></span>
+        <span class="asa-texto">{{ alturaHoja === 'alta' ? t.directorio.hojaBajar : t.directorio.hojaSubir }}</span>
       </button>
-      <div class="desplazable">
+      <!-- El buscador queda fijo arriba del panel: se ve aunque la hoja esté bajada -->
+      <div class="panel-fijo">
+        <div class="barra-fila">
+          <form class="buscador" role="search" @submit.prevent>
+            <svg class="lupa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" /></svg>
+            <label>
+              <span class="visualmente-oculto">{{ t.directorio.buscarEtiqueta }}</span>
+              <input v-model="texto" type="search" :placeholder="t.directorio.buscarEjemplo" />
+            </label>
+          </form>
+          <button
+            ref="botonFiltros"
+            type="button"
+            class="boton-filtros"
+            :aria-expanded="hojaAbierta"
+            aria-controls="hoja-filtros"
+            @click="hojaAbierta = !hojaAbierta"
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3V5zm4 6h10v2H7v-2zm3 6h4v2h-4v-2z" /></svg>
+            {{ t.directorio.filtros }}
+            <span v-if="numExtras" class="insignia">{{ numExtras }}</span>
+          </button>
+        </div>
+      </div>
+      <div class="desplazable" @focusin="subirSiBaja">
         <div class="panel-cabecera"><slot name="cabecera" /></div>
         <div class="barra">
-          <div class="barra-fila">
-            <form class="buscador" role="search" @submit.prevent>
-              <svg class="lupa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" /></svg>
-              <label>
-                <span class="visualmente-oculto">{{ t.directorio.buscarEtiqueta }}</span>
-                <input v-model="texto" type="search" :placeholder="t.directorio.buscarEjemplo" />
-              </label>
-            </form>
-            <button
-              type="button"
-              class="boton-filtros"
-              :aria-expanded="hojaAbierta"
-              aria-controls="hoja-filtros"
-              @click="hojaAbierta = !hojaAbierta"
-            >
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3V5zm4 6h10v2H7v-2zm3 6h4v2h-4v-2z" /></svg>
-              {{ t.directorio.filtros }}
-              <span v-if="numExtras" class="insignia">{{ numExtras }}</span>
-            </button>
-          </div>
-
           <div v-if="hayTiendas" class="chips" role="group" :aria-label="t.directorio.modo">
             <button type="button" class="chip" :aria-pressed="modo === 'comer'" @click="modo = 'comer'">{{ t.directorio.modoComer }}</button>
             <button type="button" class="chip" :aria-pressed="modo === 'comprar'" @click="modo = 'comprar'">{{ t.directorio.modoComprar }}</button>
@@ -439,43 +451,6 @@ onBeforeUnmount(() => {
             </button>
           </div>
 
-          <template v-if="hojaAbierta">
-            <div class="telon" @click="hojaAbierta = false"></div>
-            <div id="hoja-filtros" class="hoja" role="dialog" :aria-label="t.directorio.masFiltros">
-              <div class="hoja-cabecera">
-                <h2>{{ t.directorio.filtros }}</h2>
-                <button type="button" class="cerrar" :aria-label="t.directorio.cerrarFiltros" @click="hojaAbierta = false">
-                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z" /></svg>
-                </button>
-              </div>
-              <div class="fila-selects">
-                <Desplegable v-if="barrios.length > 1" v-model="barrio" :etiqueta="t.directorio.barrio" :opciones="opcionesBarrio" />
-                <Desplegable v-if="modo === 'comer'" v-model="cocina" :etiqueta="t.directorio.cocina" :opciones="opcionesCocina" />
-                <Desplegable v-if="modo === 'comer'" v-model="precioMax" :etiqueta="t.directorio.precio" :opciones="opcionesPrecio" />
-              </div>
-              <fieldset class="grupo">
-                <legend>{{ t.directorio.necesito }}</legend>
-                <div class="chips">
-                  <button
-                    v-for="sv in SERVICIOS"
-                    :key="sv"
-                    type="button"
-                    class="chip"
-                    :aria-pressed="servicios.includes(sv)"
-                    @click="servicios = alternar(servicios, sv)"
-                  >
-                    {{ t.servicios[sv] }}
-                  </button>
-                </div>
-              </fieldset>
-              <div class="hoja-pie">
-                <button type="button" class="enlace" :disabled="!hayFiltros" @click="limpiar">{{ t.directorio.quitarTodos }}</button>
-                <button type="button" class="boton boton--principal" @click="hojaAbierta = false">
-                  {{ t.directorio.ver(filtrados.length) }}
-                </button>
-              </div>
-            </div>
-          </template>
         </div>
 
         <div class="lista-cabecera">
@@ -537,6 +512,49 @@ onBeforeUnmount(() => {
         <slot name="pie" />
       </div>
     </div>
+
+    <!-- El mapa va después de la lista: con el teclado se llega antes al buscador que a los marcadores -->
+    <div id="mapa" class="panel-mapa">
+      <Mapa a-pantalla :leyenda="ancho" :margen="margenMapa" :puntos="puntos" :idioma="idioma" :resaltado="resaltado" :enfocar="enfoque" @seleccionar="seleccionarDesdeMapa" />
+    </div>
+
+    <Teleport v-if="hojaAbierta" to="body">
+      <div class="telon" @click="hojaAbierta = false"></div>
+      <div id="hoja-filtros" ref="hojaEl" class="hoja" role="dialog" :aria-label="t.directorio.masFiltros">
+        <div class="hoja-cabecera">
+          <h2>{{ t.directorio.filtros }}</h2>
+          <button type="button" class="cerrar" :aria-label="t.directorio.cerrarFiltros" @click="hojaAbierta = false">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z" /></svg>
+          </button>
+        </div>
+        <div class="fila-selects">
+          <Desplegable v-if="barrios.length > 1" v-model="barrio" :etiqueta="t.directorio.barrio" :opciones="opcionesBarrio" />
+          <Desplegable v-if="modo === 'comer'" v-model="cocina" :etiqueta="t.directorio.cocina" :opciones="opcionesCocina" />
+          <Desplegable v-if="modo === 'comer'" v-model="precioMax" :etiqueta="t.directorio.precio" :opciones="opcionesPrecio" />
+        </div>
+        <fieldset class="grupo">
+          <legend>{{ t.directorio.necesito }}</legend>
+          <div class="chips">
+            <button
+              v-for="sv in SERVICIOS"
+              :key="sv"
+              type="button"
+              class="chip"
+              :aria-pressed="servicios.includes(sv)"
+              @click="servicios = alternar(servicios, sv)"
+            >
+              {{ t.servicios[sv] }}
+            </button>
+          </div>
+        </fieldset>
+        <div class="hoja-pie">
+          <button type="button" class="enlace" :disabled="!hayFiltros" @click="limpiar">{{ t.directorio.quitarTodos }}</button>
+          <button type="button" class="boton boton--principal" @click="hojaAbierta = false">
+            {{ t.directorio.ver(filtrados.length) }}
+          </button>
+        </div>
+      </div>
+    </Teleport>
   </section>
 </template>
 
@@ -550,6 +568,7 @@ onBeforeUnmount(() => {
 .panel-mapa {
   position: absolute;
   inset: 0;
+  z-index: 1;
 }
 /* En móvil, hoja que sube desde abajo; su altura la fija el script */
 .panel {
@@ -559,6 +578,7 @@ onBeforeUnmount(() => {
   bottom: 0;
   display: flex;
   flex-direction: column;
+  z-index: 2;
   background: var(--granito);
   border-radius: 24px 24px 0 0;
   box-shadow: 0 -6px 24px rgba(40, 35, 20, 0.16);
@@ -570,9 +590,15 @@ onBeforeUnmount(() => {
 .asa {
   flex: none;
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
   width: 100%;
-  height: 34px;
+  height: 46px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
   padding: 0;
   background: none;
   border: 0;
@@ -580,11 +606,15 @@ onBeforeUnmount(() => {
   cursor: grab;
   touch-action: none;
 }
-.asa span {
+.asa-barra {
   width: 44px;
   height: 5px;
   border-radius: 3px;
   background: var(--grelo-vacio);
+}
+.panel-fijo {
+  flex: none;
+  padding: 0 1rem 0.75rem;
 }
 .desplazable {
   flex: 1;
@@ -614,8 +644,11 @@ onBeforeUnmount(() => {
   .asa {
     display: none;
   }
+  .panel-fijo {
+    padding: 1.1rem 1.1rem 0.75rem;
+  }
   .desplazable {
-    padding: 1.1rem 1.1rem 1.5rem;
+    padding: 0.25rem 1.1rem 1.5rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {
