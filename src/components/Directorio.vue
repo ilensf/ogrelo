@@ -469,7 +469,7 @@ onBeforeUnmount(() => {
         <div class="lista-cabecera">
           <p aria-live="polite">
             <strong>{{ filtrados.length }}</strong>
-            {{ t.directorio.sitios(filtrados.length) }}<template v-if="hayFiltros && filtrados.length !== lista.length"> {{ t.directorio.de }} {{ lista.length }}</template>
+            {{ t.directorio.sitios(filtrados.length) }}<template v-if="hayFiltros && filtrados.length !== lista.length">{{ ` ${t.directorio.de} ${lista.length}` }}</template>
             <button v-if="hayFiltros" type="button" class="enlace" @click="limpiar">{{ t.directorio.quitar }}</button>
           </p>
           <Desplegable v-model="orden" class="orden" :etiqueta="t.directorio.ordenar" etiqueta-oculta compacto :opciones="opcionesOrden" />
