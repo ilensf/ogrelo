@@ -26,97 +26,95 @@ const descripcion = nombreCiudad ? t.ciudad.descripcion(lugar) : undefined;
 const encabezado = nombreCiudad ? t.ciudad.encabezado(lugar) : t.portada.encabezado;
 ---
 
-<Base idioma={idioma} titulo={titulo} descripcion={descripcion}>
-  <div class="contenedor pantalla">
-    <div class="encabezado">
-      <h1>{encabezado}</h1>
-      <p>{t.portada.subtitulo}</p>
-    </div>
-    {
-      ciudades.length > 1 && (
-        <nav class="ciudades" aria-label={t.portada.ciudades}>
-          <a href={raiz} aria-current={ciudadActual ? undefined : 'page'}>{t.portada.todaGalicia} ({ciudades.reduce((n, c) => n + c.total, 0)})</a>
-          {ciudades.map((c) => (
-            <a href={`${raiz}${c.id}/`} aria-current={c.id === ciudadActual ? 'page' : undefined}>{c.nombre} ({c.total})</a>
-          ))}
-        </nav>
-      )
-    }
-    <Directorio client:load restaurantes={todos} base={raiz} idioma={idioma} />
+<Base idioma={idioma} titulo={titulo} descripcion={descripcion} cabecera="flotante">
+  <div class="app">
+    <Directorio client:load restaurantes={todos} base={raiz} idioma={idioma}>
+      <div slot="cabecera" class="cabecera-panel">
+        <h1>{encabezado}</h1>
+        <p class="subtitulo">{t.portada.subtitulo}</p>
+        {
+          ciudades.length > 1 && (
+            <nav class="ciudades" aria-label={t.portada.ciudades}>
+              <a href={raiz} aria-current={ciudadActual ? undefined : 'page'}>{t.portada.todaGalicia} ({ciudades.reduce((n, c) => n + c.total, 0)})</a>
+              {ciudades.map((c) => (
+                <a href={`${raiz}${c.id}/`} aria-current={c.id === ciudadActual ? 'page' : undefined}>{c.nombre} ({c.total})</a>
+              ))}
+            </nav>
+          )
+        }
+      </div>
+      <div slot="pie" class="pie-panel">
+        <section class="otros">
+          <h2>{t.portada.guiaTitulo}</h2>
+          <p>{nombreCiudad ? t.ciudad.resumen(lugar, restaurantes.length, puros) : t.portada.guiaTexto(restaurantes.length, ciudades.length)}</p>
+          {
+            !nombreCiudad && (
+              <>
+                <h3>{t.portada.explorar}</h3>
+                <ul>
+                  {ciudades.map((c) => (
+                    <li>
+                      <a href={`${raiz}${c.id}/`}>{c.nombre}</a>
+                      <span>{t.portada.nSitios(c.total)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )
+          }
+        </section>
+        {
+          tiendas.length > 0 && (
+            <section class="otros">
+              <h2>{t.portada.tiendasTitulo}</h2>
+              <p>{t.portada.tiendasTexto}</p>
+              <ul>
+                {tiendas.map((r) => (
+                  <li>
+                    <a href={`${raiz}restaurante/${r.id}/`}>{r.nombre}</a>
+                    <span>{ciudadActual ? r.direccion.split(',')[0] : r.ciudadNombre}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </Directorio>
   </div>
-  <section class="contenedor otros">
-    <h2>{t.portada.guiaTitulo}</h2>
-    <p>{nombreCiudad ? t.ciudad.resumen(lugar, restaurantes.length, puros) : t.portada.guiaTexto(restaurantes.length, ciudades.length)}</p>
-    {
-      !nombreCiudad && (
-        <>
-          <h3>{t.portada.explorar}</h3>
-          <ul>
-            {ciudades.map((c) => (
-              <li>
-                <a href={`${raiz}${c.id}/`}>{c.nombre}</a>
-                <span>{t.portada.nSitios(c.total)}</span>
-              </li>
-            ))}
-          </ul>
-        </>
-      )
-    }
-  </section>
-  {
-    tiendas.length > 0 && (
-      <section class="contenedor otros">
-        <h2>{t.portada.tiendasTitulo}</h2>
-        <p>{t.portada.tiendasTexto}</p>
-        <ul>
-          {tiendas.map((r) => (
-            <li>
-              <a href={`${raiz}restaurante/${r.id}/`}>{r.nombre}</a>
-              <span>{ciudadActual ? r.direccion.split(',')[0] : r.ciudadNombre}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
 </Base>
 
 <style>
-  .pantalla {
-    display: flex;
-    flex-direction: column;
-    padding-top: 1rem;
-    padding-bottom: 1rem;
-    /* la aplicación ocupa la ventana: la lista y el mapa tienen su propio desplazamiento */
-    height: calc(100dvh - var(--alto-cabecera));
-    min-height: 560px;
+  /* El mapa ocupa la ventana; la lista y el resto van en el panel que flota encima */
+  .app {
+    position: relative;
+    height: 100dvh;
+    min-height: 520px;
   }
-  .encabezado {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.15rem 1.25rem;
-    margin-bottom: 0.6rem;
+  .cabecera-panel {
+    display: grid;
+    gap: 0.35rem;
   }
   h1 {
-    font-size: clamp(1.3rem, 3.2vw, 2rem);
-    letter-spacing: -0.035em;
+    font-size: 1.45rem;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
   }
-  .encabezado p {
+  .subtitulo {
     color: var(--tinta-suave);
+    font-size: 0.95rem;
   }
   .ciudades {
     display: flex;
-    flex: none;
     gap: 0.35rem;
-    margin-bottom: 0.65rem;
+    margin-top: 0.4rem;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .ciudades a {
     flex: none;
     padding: 0.25em 0.8em;
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
@@ -133,37 +131,42 @@ const encabezado = nombreCiudad ? t.ciudad.encabezado(lugar) : t.portada.encabez
     color: var(--acento);
     font-weight: 600;
   }
-  .otros {
-    padding-top: 2rem;
-    padding-bottom: 2.5rem;
+  .pie-panel {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linea);
   }
   .otros h2 {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
     letter-spacing: -0.02em;
   }
   .otros p {
-    margin: 0.3rem 0 1rem;
+    margin: 0.3rem 0 0.8rem;
+    font-size: 0.92rem;
     color: var(--tinta-suave);
   }
   .otros h3 {
-    margin: 1.25rem 0 0.6rem;
-    font-size: 1rem;
+    margin: 1rem 0 0.5rem;
+    font-size: 0.95rem;
   }
   .otros ul {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: 0.6rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+    gap: 0.5rem 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
+    font-size: 0.92rem;
   }
   .otros li span {
     display: block;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     color: var(--tinta-suave);
   }
-  @media (max-width: 720px) {
-    .encabezado p {
+  @media (max-width: 959px) {
+    .subtitulo {
       display: none;
     }
   }

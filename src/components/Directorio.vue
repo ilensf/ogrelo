@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import Mapa from './Mapa.vue';
 import Desplegable from './Desplegable.vue';
-import type { PuntoMapa } from './Mapa.vue';
+import type { MargenMapa, PuntoMapa } from './Mapa.vue';
 import { etiquetaCocina, textos, type Idioma } from '../i18n';
 import { DIETAS, SERVICIOS, esTienda } from '../lib/etiquetas';
 import { describirEstado, estadoAhora, type Estado } from '../lib/horario';
@@ -28,7 +28,78 @@ const cocina = ref('');
 const precioMax = ref<0 | 1 | 2 | 3>(0);
 const servicios = ref<Servicio[]>([]);
 const soloAbiertos = ref(false);
-const vistaMovil = ref<'lista' | 'mapa'>('lista');
+
+// --- Panel sobre el mapa ------------------------------------------------------
+// En pantallas anchas la lista flota a la izquierda del mapa. En móvil es una hoja
+// que se arrastra desde abajo entre tres alturas: solo asoma, media pantalla o casi entera.
+type AlturaHoja = 'baja' | 'media' | 'alta';
+const ANCHO_ESCRITORIO = 960;
+/** Lo que queda libre arriba para la cabecera flotante. */
+const HUECO_CABECERA = 72;
+const alturaHoja = ref<AlturaHoja>('media');
+const ancho = ref(true);
+const panel = ref<HTMLElement | null>(null);
+const altoPanel = ref(0);
+const altoVentana = ref(800);
+/** Altura en px mientras se arrastra; null cuando no. */
+const arrastre = ref<number | null>(null);
+
+function alturasHoja(): Record<AlturaHoja, number> {
+  const max = altoVentana.value - HUECO_CABECERA;
+  return { baja: Math.min(150, max), media: Math.round(altoVentana.value * 0.5), alta: max };
+}
+const estiloPanel = computed(() => {
+  if (ancho.value) return undefined;
+  const h = arrastre.value ?? alturasHoja()[alturaHoja.value];
+  return { height: `${h}px` };
+});
+const margenMapa = computed<MargenMapa>(() =>
+  ancho.value
+    ? { arriba: HUECO_CABECERA, derecha: 0, abajo: 0, izquierda: (panel.value?.offsetWidth ?? 420) + 16 }
+    : { arriba: HUECO_CABECERA, derecha: 0, abajo: altoPanel.value, izquierda: 0 },
+);
+
+let inicioY = 0;
+let inicioAlto = 0;
+let movido = false;
+let ignorarClic = false;
+function asaPulsada(e: PointerEvent) {
+  if (ancho.value) return;
+  inicioY = e.clientY;
+  inicioAlto = panel.value?.offsetHeight ?? alturasHoja()[alturaHoja.value];
+  movido = false;
+  arrastre.value = inicioAlto;
+  (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+}
+function asaMovida(e: PointerEvent) {
+  if (arrastre.value === null) return;
+  const dy = inicioY - e.clientY;
+  if (Math.abs(dy) > 6) movido = true;
+  const a = alturasHoja();
+  arrastre.value = Math.max(a.baja, Math.min(a.alta, inicioAlto + dy));
+}
+function asaSoltada() {
+  if (arrastre.value === null) return;
+  const h = arrastre.value;
+  arrastre.value = null;
+  if (!movido) return;
+  ignorarClic = true;
+  const a = alturasHoja();
+  alturaHoja.value = (Object.keys(a) as AlturaHoja[]).reduce((m, k) => (Math.abs(a[k] - h) < Math.abs(a[m] - h) ? k : m), 'media');
+}
+/** Clic o teclado en el asa: sube un nivel, y desde arriba vuelve a media pantalla. */
+function asaClic() {
+  if (ignorarClic) {
+    ignorarClic = false;
+    return;
+  }
+  alturaHoja.value = alturaHoja.value === 'alta' ? 'media' : alturaHoja.value === 'media' ? 'alta' : 'media';
+}
+function medir() {
+  ancho.value = matchMedia(`(min-width: ${ANCHO_ESCRITORIO}px)`).matches;
+  altoVentana.value = panel.value?.parentElement?.clientHeight || innerHeight;
+}
+let observadorPanel: ResizeObserver | null = null;
 const resaltado = ref<string | null>(null);
 const hojaAbierta = ref(false);
 const orden = ref<Orden>('recomendado');
@@ -188,7 +259,7 @@ function limpiar() {
 
 function verEnMapa(id: string) {
   resaltado.value = id;
-  vistaMovil.value = 'mapa';
+  if (!ancho.value) alturaHoja.value = 'baja';
   enfoque.value = { id, n: (enfoque.value?.n ?? 0) + 1 };
 }
 
@@ -203,8 +274,8 @@ function alEscape(e: KeyboardEvent) {
 }
 
 function leerHash() {
-  if (location.hash === '#mapa') vistaMovil.value = 'mapa';
-  else if (location.hash === '#directorio') vistaMovil.value = 'lista';
+  if (location.hash === '#mapa') alturaHoja.value = 'baja';
+  else if (location.hash === '#directorio') alturaHoja.value = 'media';
 }
 
 function alternar<T>(lista: T[], v: T): T[] {
@@ -253,6 +324,10 @@ function escribirUrl() {
 }
 
 onMounted(() => {
+  medir();
+  addEventListener('resize', medir);
+  observadorPanel = new ResizeObserver(() => (altoPanel.value = panel.value?.offsetHeight ?? 0));
+  if (panel.value) observadorPanel.observe(panel.value);
   leerUrl();
   leerHash();
   addEventListener('hashchange', leerHash);
@@ -280,6 +355,8 @@ onMounted(() => {
   });
 });
 onBeforeUnmount(() => {
+  removeEventListener('resize', medir);
+  observadorPanel?.disconnect();
   clearInterval(reloj);
   removeEventListener('hashchange', leerHash);
   removeEventListener('keydown', alEscape);
@@ -287,103 +364,120 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section id="directorio" class="directorio">
-    <div class="barra">
-      <div class="barra-fila">
-        <form class="buscador" role="search" @submit.prevent>
-          <svg class="lupa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" /></svg>
-          <label>
-            <span class="visualmente-oculto">{{ t.directorio.buscarEtiqueta }}</span>
-            <input v-model="texto" type="search" :placeholder="t.directorio.buscarEjemplo" />
-          </label>
-        </form>
-        <button
-          type="button"
-          class="boton-filtros"
-          :aria-expanded="hojaAbierta"
-          aria-controls="hoja-filtros"
-          @click="hojaAbierta = !hojaAbierta"
-        >
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3V5zm4 6h10v2H7v-2zm3 6h4v2h-4v-2z" /></svg>
-          {{ t.directorio.filtros }}
-          <span v-if="numExtras" class="insignia">{{ numExtras }}</span>
-        </button>
-      </div>
-
-      <div v-if="hayTiendas" class="chips" role="group" :aria-label="t.directorio.modo">
-        <button type="button" class="chip" :aria-pressed="modo === 'comer'" @click="modo = 'comer'">{{ t.directorio.modoComer }}</button>
-        <button type="button" class="chip" :aria-pressed="modo === 'comprar'" @click="modo = 'comprar'">{{ t.directorio.modoComprar }}</button>
-      </div>
-
-      <div v-if="dietasPresentes.length > 1" class="chips" role="group" :aria-label="t.directorio.tipoSitio">
-        <button
-          type="button"
-          class="chip chip--abierto"
-          :aria-pressed="soloAbiertos"
-          :disabled="!ahora"
-          @click="soloAbiertos = !soloAbiertos"
-        >
-          <span class="vivo" aria-hidden="true"></span>
-          {{ t.directorio.abiertoAhora }}<span v-if="ahora" class="cuenta">{{ abiertosAhora }}</span>
-        </button>
-        <span class="separador" aria-hidden="true"></span>
-        <button
-          v-for="d in dietasPresentes"
-          :key="d"
-          type="button"
-          class="chip chip--dieta"
-          :class="`d-${d}`"
-          :aria-pressed="dietas.includes(d)"
-          :title="t.dietas[d].descripcion"
-          @click="dietas = alternar(dietas, d)"
-        >
-          <span class="punto" aria-hidden="true"></span>
-          {{ t.dietas[d].nombre }}
-          <span class="cuenta">{{ conteoDieta[d] }}</span>
-        </button>
-      </div>
-
-      <template v-if="hojaAbierta">
-        <div class="telon" @click="hojaAbierta = false"></div>
-        <div id="hoja-filtros" class="hoja" role="dialog" :aria-label="t.directorio.masFiltros">
-          <div class="hoja-cabecera">
-            <h2>{{ t.directorio.filtros }}</h2>
-            <button type="button" class="cerrar" :aria-label="t.directorio.cerrarFiltros" @click="hojaAbierta = false">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z" /></svg>
-            </button>
-          </div>
-          <div class="fila-selects">
-            <Desplegable v-if="barrios.length > 1" v-model="barrio" :etiqueta="t.directorio.barrio" :opciones="opcionesBarrio" />
-            <Desplegable v-if="modo === 'comer'" v-model="cocina" :etiqueta="t.directorio.cocina" :opciones="opcionesCocina" />
-            <Desplegable v-if="modo === 'comer'" v-model="precioMax" :etiqueta="t.directorio.precio" :opciones="opcionesPrecio" />
-          </div>
-          <fieldset class="grupo">
-            <legend>{{ t.directorio.necesito }}</legend>
-            <div class="chips">
-              <button
-                v-for="sv in SERVICIOS"
-                :key="sv"
-                type="button"
-                class="chip"
-                :aria-pressed="servicios.includes(sv)"
-                @click="servicios = alternar(servicios, sv)"
-              >
-                {{ t.servicios[sv] }}
-              </button>
-            </div>
-          </fieldset>
-          <div class="hoja-pie">
-            <button type="button" class="enlace" :disabled="!hayFiltros" @click="limpiar">{{ t.directorio.quitarTodos }}</button>
-            <button type="button" class="boton boton--principal" @click="hojaAbierta = false">
-              {{ t.directorio.ver(filtrados.length) }}
-            </button>
-          </div>
-        </div>
-      </template>
+  <section id="directorio" class="directorio" :data-altura="ancho ? undefined : alturaHoja">
+    <div id="mapa" class="panel-mapa">
+      <Mapa a-pantalla :leyenda="ancho" :margen="margenMapa" :puntos="puntos" :idioma="idioma" :resaltado="resaltado" :enfocar="enfoque" @seleccionar="seleccionarDesdeMapa" />
     </div>
 
-    <div class="cuerpo" :data-vista="vistaMovil">
-      <div class="panel-lista">
+    <div ref="panel" class="panel" :class="{ arrastrando: arrastre !== null }" :style="estiloPanel">
+      <button
+        type="button"
+        class="asa"
+        :aria-label="alturaHoja === 'alta' ? t.directorio.hojaBajar : t.directorio.hojaSubir"
+        @pointerdown="asaPulsada"
+        @pointermove="asaMovida"
+        @pointerup="asaSoltada"
+        @pointercancel="asaSoltada"
+        @click="asaClic"
+      >
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="desplazable">
+        <div class="panel-cabecera"><slot name="cabecera" /></div>
+        <div class="barra">
+          <div class="barra-fila">
+            <form class="buscador" role="search" @submit.prevent>
+              <svg class="lupa" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 2a8 8 0 1 0 4.9 14.3l5.4 5.4 1.4-1.4-5.4-5.4A8 8 0 0 0 10 2zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" /></svg>
+              <label>
+                <span class="visualmente-oculto">{{ t.directorio.buscarEtiqueta }}</span>
+                <input v-model="texto" type="search" :placeholder="t.directorio.buscarEjemplo" />
+              </label>
+            </form>
+            <button
+              type="button"
+              class="boton-filtros"
+              :aria-expanded="hojaAbierta"
+              aria-controls="hoja-filtros"
+              @click="hojaAbierta = !hojaAbierta"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3V5zm4 6h10v2H7v-2zm3 6h4v2h-4v-2z" /></svg>
+              {{ t.directorio.filtros }}
+              <span v-if="numExtras" class="insignia">{{ numExtras }}</span>
+            </button>
+          </div>
+
+          <div v-if="hayTiendas" class="chips" role="group" :aria-label="t.directorio.modo">
+            <button type="button" class="chip" :aria-pressed="modo === 'comer'" @click="modo = 'comer'">{{ t.directorio.modoComer }}</button>
+            <button type="button" class="chip" :aria-pressed="modo === 'comprar'" @click="modo = 'comprar'">{{ t.directorio.modoComprar }}</button>
+          </div>
+
+          <div v-if="dietasPresentes.length > 1" class="chips" role="group" :aria-label="t.directorio.tipoSitio">
+            <button
+              type="button"
+              class="chip chip--abierto"
+              :aria-pressed="soloAbiertos"
+              :disabled="!ahora"
+              @click="soloAbiertos = !soloAbiertos"
+            >
+              <span class="vivo" aria-hidden="true"></span>
+              {{ t.directorio.abiertoAhora }}<span v-if="ahora" class="cuenta">{{ abiertosAhora }}</span>
+            </button>
+            <span class="separador" aria-hidden="true"></span>
+            <button
+              v-for="d in dietasPresentes"
+              :key="d"
+              type="button"
+              class="chip chip--dieta"
+              :class="`d-${d}`"
+              :aria-pressed="dietas.includes(d)"
+              :title="t.dietas[d].descripcion"
+              @click="dietas = alternar(dietas, d)"
+            >
+              <span class="punto" aria-hidden="true"></span>
+              {{ t.dietas[d].nombre }}
+              <span class="cuenta">{{ conteoDieta[d] }}</span>
+            </button>
+          </div>
+
+          <template v-if="hojaAbierta">
+            <div class="telon" @click="hojaAbierta = false"></div>
+            <div id="hoja-filtros" class="hoja" role="dialog" :aria-label="t.directorio.masFiltros">
+              <div class="hoja-cabecera">
+                <h2>{{ t.directorio.filtros }}</h2>
+                <button type="button" class="cerrar" :aria-label="t.directorio.cerrarFiltros" @click="hojaAbierta = false">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z" /></svg>
+                </button>
+              </div>
+              <div class="fila-selects">
+                <Desplegable v-if="barrios.length > 1" v-model="barrio" :etiqueta="t.directorio.barrio" :opciones="opcionesBarrio" />
+                <Desplegable v-if="modo === 'comer'" v-model="cocina" :etiqueta="t.directorio.cocina" :opciones="opcionesCocina" />
+                <Desplegable v-if="modo === 'comer'" v-model="precioMax" :etiqueta="t.directorio.precio" :opciones="opcionesPrecio" />
+              </div>
+              <fieldset class="grupo">
+                <legend>{{ t.directorio.necesito }}</legend>
+                <div class="chips">
+                  <button
+                    v-for="sv in SERVICIOS"
+                    :key="sv"
+                    type="button"
+                    class="chip"
+                    :aria-pressed="servicios.includes(sv)"
+                    @click="servicios = alternar(servicios, sv)"
+                  >
+                    {{ t.servicios[sv] }}
+                  </button>
+                </div>
+              </fieldset>
+              <div class="hoja-pie">
+                <button type="button" class="enlace" :disabled="!hayFiltros" @click="limpiar">{{ t.directorio.quitarTodos }}</button>
+                <button type="button" class="boton boton--principal" @click="hojaAbierta = false">
+                  {{ t.directorio.ver(filtrados.length) }}
+                </button>
+              </div>
+            </div>
+          </template>
+        </div>
+
         <div class="lista-cabecera">
           <p aria-live="polite">
             <strong>{{ filtrados.length }}</strong>
@@ -439,16 +533,8 @@ onBeforeUnmount(() => {
             <button type="button" class="boton" @click="limpiar">{{ t.directorio.quitar }}</button>
           </li>
         </ol>
-      </div>
-
-      <div id="mapa" class="panel-mapa">
-        <Mapa :puntos="puntos" :idioma="idioma" :resaltado="resaltado" :enfocar="enfoque" @seleccionar="seleccionarDesdeMapa" />
         <p v-if="sinUbicar" class="nota-mapa">{{ t.directorio.sinUbicar(sinUbicar) }}</p>
-      </div>
-
-      <div class="conmutador" role="group" :aria-label="t.directorio.vista">
-        <button type="button" :aria-pressed="vistaMovil === 'lista'" @click="vistaMovil = 'lista'">{{ t.directorio.lista }}</button>
-        <button type="button" :aria-pressed="vistaMovil === 'mapa'" @click="vistaMovil = 'mapa'">{{ t.directorio.mapa }}</button>
+        <slot name="pie" />
       </div>
     </div>
   </section>
@@ -456,11 +542,86 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .directorio {
+  position: relative;
+  height: 100%;
+}
+
+/* --- Mapa a toda la pantalla y panel encima --- */
+.panel-mapa {
+  position: absolute;
+  inset: 0;
+}
+/* En móvil, hoja que sube desde abajo; su altura la fija el script */
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--granito);
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -6px 24px rgba(40, 35, 20, 0.16);
+  transition: height 0.25s ease;
+}
+.panel.arrastrando {
+  transition: none;
+}
+.asa {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 24px 24px 0 0;
+  cursor: grab;
+  touch-action: none;
+}
+.asa span {
+  width: 44px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--grelo-vacio);
+}
+.desplazable {
   flex: 1;
   min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  padding: 0 1rem 1.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--linea) transparent;
+}
+/* En pantallas anchas, panel flotante a la izquierda */
+@media (min-width: 960px) {
+  .panel {
+    top: 76px;
+    left: 16px;
+    bottom: 16px;
+    right: auto;
+    width: 420px;
+    border: 1px solid var(--linea);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra-alta);
+    transition: none;
+  }
+  .asa {
+    display: none;
+  }
+  .desplazable {
+    padding: 1.1rem 1.1rem 1.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    transition: none;
+  }
 }
 
 /* --- Más cerca de mí --- */
@@ -660,18 +821,18 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 1rem;
 }
-@media (min-width: 720px) {
+@media (min-width: 960px) {
   .telon {
     background: transparent;
   }
+  /* Junto al panel de la lista, sobre el mapa */
   .hoja {
-    position: absolute;
-    left: auto;
-    right: 0;
+    left: calc(16px + 420px + 12px);
+    right: auto;
     bottom: auto;
-    top: calc(100% + 8px);
-    width: 440px;
-    max-height: none;
+    top: 76px;
+    width: 420px;
+    max-height: calc(100dvh - 92px);
     border: 1px solid var(--linea);
     border-radius: var(--radio);
   }
@@ -717,87 +878,12 @@ legend {
   margin: 0;
 }
 
-/* --- Cuerpo: lista y mapa --- */
-.cuerpo {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
-  position: relative;
-}
-.panel-lista,
-.panel-mapa {
-  min-height: 0;
-}
-.cuerpo[data-vista='mapa'] .panel-lista,
-.cuerpo[data-vista='lista'] .panel-mapa {
-  display: none;
-}
-.panel-mapa {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-.panel-mapa > :first-child {
-  flex: 1;
-  min-height: 0;
-}
 .nota-mapa {
   font-size: 0.82rem;
   color: var(--tinta-suave);
 }
 
-/* En móvil, el conmutador Lista/Mapa flota abajo, al alcance del pulgar */
-.conmutador {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 900;
-  display: inline-flex;
-  padding: 4px;
-  background: var(--tinta);
-  border-radius: 999px;
-  box-shadow: var(--sombra-alta);
-}
-.conmutador button {
-  min-height: 44px;
-  padding: 0 1.5em;
-  font: inherit;
-  font-weight: 600;
-  color: var(--papel);
-  background: transparent;
-  border: 0;
-  border-radius: 999px;
-  cursor: pointer;
-  opacity: 0.7;
-}
-.conmutador button[aria-pressed='true'] {
-  background: var(--acento);
-  color: var(--sobre-acento);
-  opacity: 1;
-}
-
-@media (min-width: 960px) {
-  .conmutador {
-    display: none;
-  }
-  .cuerpo {
-    grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
-  }
-  .cuerpo[data-vista] .panel-lista,
-  .cuerpo[data-vista] .panel-mapa {
-    display: flex;
-  }
-}
-
 /* --- Lista --- */
-.panel-lista {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
 .lista-cabecera {
   flex: none;
   display: flex;
@@ -810,23 +896,11 @@ legend {
   color: var(--tinta);
 }
 .lista {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
   list-style: none;
   margin: 0;
-  padding: 2px 4px 5.5rem 2px;
+  padding: 0;
   display: grid;
-  align-content: start;
   gap: 0.5rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--linea) transparent;
-  overscroll-behavior: contain;
-}
-@media (min-width: 960px) {
-  .lista {
-    padding-bottom: 1rem;
-  }
 }
 
 .fila {

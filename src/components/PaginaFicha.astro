@@ -54,9 +54,25 @@ const datosEstructurados = {
 };
 ---
 
-<Base idioma={idioma} titulo={tienda ? t.ficha.tituloTienda(r.nombre, lugar) : t.ficha.titulo(r.nombre, lugar)} descripcion={r.resumen}>
+<Base idioma={idioma} titulo={tienda ? t.ficha.tituloTienda(r.nombre, lugar) : t.ficha.titulo(r.nombre, lugar)} descripcion={r.resumen} cabecera={r.coords ? 'flotante' : 'normal'}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(datosEstructurados).replace(/</g, '\\u003c')} />
-  <div class={`contenedor ficha d-${r.dieta}`}>
+  <div class:list={['ficha-app', { 'con-mapa': r.coords }]}>
+  {
+    r.coords && (
+      <div class="ficha-mapa">
+        <Mapa
+          client:load
+          idioma={idioma}
+          aPantalla
+          margen={{ arriba: 64, derecha: 0, abajo: 24, izquierda: 0 }}
+          puntos={[{ id: r.id, nombre: r.nombre, dieta: r.dieta, lat: r.coords.lat, lng: r.coords.lng, exactas: r.coords.exactas }]}
+          resaltado={r.id}
+          zoom={16}
+        />
+      </div>
+    )
+  }
+  <div class:list={['ficha', `d-${r.dieta}`, { contenedor: !r.coords }]}>
     <a class="volver" href={`${raiz}${r.ciudad}/${tienda ? '?tipo=tiendas' : ''}`}>
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M20 11H7.800l5.600-5.600L12 4l-8 8 8 8 1.400-1.400L7.800 13H20z" /></svg>
       {tienda ? t.ficha.volverTienda(lugar) : t.ficha.volver(lugar)}
@@ -219,24 +235,7 @@ const datosEstructurados = {
       <section class="bloque bloque--ancho bloque--mapa">
         <h2>{t.ficha.dondeEsta}</h2>
         <p>{r.direccion}</p>
-        {
-          r.coords ? (
-            <>
-              <div class="mini-mapa">
-                <Mapa
-                  client:visible
-                  idioma={idioma}
-                  puntos={[{ id: r.id, nombre: r.nombre, dieta: r.dieta, lat: r.coords.lat, lng: r.coords.lng, exactas: r.coords.exactas }]}
-                  resaltado={r.id}
-                  zoom={16}
-                />
-              </div>
-              {!r.coords.exactas && <p class="tenue">{t.ficha.aproximada}</p>}
-            </>
-          ) : (
-            <p class="tenue">{t.ficha.sinMapa}</p>
-          )
-        }
+        {r.coords ? !r.coords.exactas && <p class="tenue">{t.ficha.aproximada}</p> : <p class="tenue">{t.ficha.sinMapa}</p>}
       </section>
     </div>
 
@@ -247,6 +246,7 @@ const datosEstructurados = {
       </p>
       {correccion && <p><a href={correccion}>{t.ficha.corregir}</a></p>}
     </footer>
+  </div>
   </div>
 </Base>
 
@@ -268,6 +268,45 @@ const datosEstructurados = {
   }
   .ficha {
     padding-top: 1.5rem;
+  }
+  /* Mapa primero: arriba en móvil, fijo a la derecha en pantallas anchas */
+  .ficha-mapa {
+    position: relative;
+    height: 42vh;
+    min-height: 260px;
+  }
+  .con-mapa .ficha {
+    position: relative;
+    margin-top: -24px;
+    padding: 1.25rem 16px 0;
+    background: var(--granito);
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -6px 24px rgba(40, 35, 20, 0.12);
+  }
+  .con-mapa .rejilla {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .con-mapa h1 {
+    font-size: clamp(2.1rem, 5vw, 3.2rem);
+  }
+  @media (min-width: 960px) {
+    .con-mapa {
+      display: grid;
+      grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+    }
+    .con-mapa .ficha-mapa {
+      order: 2;
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+    }
+    .con-mapa .ficha {
+      order: 1;
+      margin-top: 0;
+      padding: 84px 32px 0;
+      border-radius: 0;
+      box-shadow: 1px 0 0 var(--linea);
+    }
   }
   .volver {
     display: inline-flex;
@@ -450,11 +489,5 @@ const datosEstructurados = {
   .aparcar--3 {
     color: var(--xesta);
   }
-  .bloque--mapa {
-    justify-items: stretch;
-  }
-  .mini-mapa {
-    height: 340px;
-    max-width: none;
-  }
+
 </style>

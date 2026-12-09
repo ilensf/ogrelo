@@ -156,9 +156,9 @@ export const gl: Textos = {
     vacio: 'Ningún sitio cumpre todos eses filtros.',
     notaFuente: (fuente, nota, max) => `${fuente}: ${nota} de ${max}`,
     sinUbicar: (n) => `${n} ${n === 1 ? 'sitio aínda non ten' : 'sitios aínda non teñen'} localización no mapa.`,
-    vista: 'Vista',
-    lista: 'Lista',
-    mapa: 'Mapa',
+    /** Asa del panel de la lista en móvil: sube o baja el panel sobre el mapa */
+    hojaSubir: 'Amosar máis lista',
+    hojaBajar: 'Amosar máis mapa',
   },
   mapa: {
     region: 'Mapa de restaurantes',

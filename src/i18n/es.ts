@@ -137,9 +137,9 @@ export const es = {
     vacio: 'Ningún sitio cumple todos esos filtros.',
     notaFuente: (fuente: string, nota: string, max: number) => `${fuente}: ${nota} de ${max}`,
     sinUbicar: (n: number) => `${n} ${n === 1 ? 'sitio aún no tiene' : 'sitios aún no tienen'} ubicación en el mapa.`,
-    vista: 'Vista',
-    lista: 'Lista',
-    mapa: 'Mapa',
+    /** Asa del panel de la lista en móvil: sube o baja el panel sobre el mapa */
+    hojaSubir: 'Mostrar más lista',
+    hojaBajar: 'Mostrar más mapa',
   },
   mapa: {
     region: 'Mapa de restaurantes',

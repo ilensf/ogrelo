@@ -6,6 +6,14 @@ import { textos, type Idioma } from '../i18n';
 import { DIETAS } from '../lib/etiquetas';
 import type { Dieta } from '../lib/tipos';
 
+/** Píxeles del mapa tapados por paneles flotantes: se dejan libres al encuadrar y centrar. */
+export interface MargenMapa {
+  arriba: number;
+  derecha: number;
+  abajo: number;
+  izquierda: number;
+}
+
 export interface PuntoMapa {
   id: string;
   nombre: string;
@@ -25,8 +33,12 @@ const props = withDefaults(
     interactivo?: boolean;
     /** Pide centrar el mapa en un sitio; `n` cambia en cada petición para poder repetirla. */
     enfocar?: { id: string; n: number } | null;
+    margen?: MargenMapa;
+    /** Ocupa toda la pantalla, sin marco ni esquinas redondeadas. */
+    aPantalla?: boolean;
+    leyenda?: boolean;
   }>(),
-  { resaltado: null, zoom: 15, interactivo: true, enfocar: null },
+  { resaltado: null, zoom: 15, interactivo: true, enfocar: null, margen: () => ({ arriba: 0, derecha: 0, abajo: 0, izquierda: 0 }), aPantalla: false, leyenda: true },
 );
 const emit = defineEmits<{ seleccionar: [id: string] }>();
 const t = textos(props.idioma);
@@ -162,12 +174,25 @@ function dibujar() {
   }
 }
 
+/** Centro que deja `latLng` en medio de la parte del mapa que no tapan los paneles. */
+function centroVisible(latLng: [number, number], zoom: number) {
+  const m = props.margen;
+  const pt = mapa!.project(latLng, zoom).subtract([(m.izquierda - m.derecha) / 2, (m.arriba - m.abajo) / 2]);
+  return mapa!.unproject(pt, zoom);
+}
+
 function encuadrar() {
   if (!mapa || !L) return;
+  const m = props.margen;
   if (props.puntos.length === 1) {
-    mapa.setView([props.puntos[0].lat, props.puntos[0].lng], props.zoom);
+    mapa.setView(centroVisible([props.puntos[0].lat, props.puntos[0].lng], props.zoom), props.zoom);
   } else if (props.puntos.length > 1) {
-    mapa.fitBounds(L.latLngBounds(props.puntos.map((p) => [p.lat, p.lng])), { padding: [24, 24], maxZoom: 16, animate: false });
+    mapa.fitBounds(L.latLngBounds(props.puntos.map((p) => [p.lat, p.lng])), {
+      paddingTopLeft: [m.izquierda + 24, m.arriba + 24],
+      paddingBottomRight: [m.derecha + 24, m.abajo + 24],
+      maxZoom: 16,
+      animate: false,
+    });
   }
 }
 
@@ -250,7 +275,8 @@ watch(
     const p = e && props.puntos.find((x) => x.id === e.id);
     if (!p || !mapa) return;
     mapa.invalidateSize();
-    mapa.flyTo([p.lat, p.lng], Math.max(mapa.getZoom(), ZOOM_SIN_AGRUPAR), { duration: 0.6 });
+    const zoom = Math.max(mapa.getZoom(), ZOOM_SIN_AGRUPAR);
+    mapa.flyTo(centroVisible([p.lat, p.lng], zoom), zoom, { duration: 0.6 });
     mapa.once('moveend', () => marcadores.get(p.id)?.openPopup());
   },
 );
@@ -265,12 +291,16 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="envoltorio">
+  <div
+    class="envoltorio"
+    :class="{ 'a-pantalla': aPantalla }"
+    :style="{ '--m-arriba': `${margen.arriba}px`, '--m-derecha': `${margen.derecha}px`, '--m-abajo': `${margen.abajo}px`, '--m-izquierda': `${margen.izquierda}px` }"
+  >
     <div ref="contenedor" class="mapa" role="region" :aria-label="t.mapa.region"></div>
     <button v-if="interactivo && puntos.length > 1" type="button" class="reencuadrar" @click="reencuadrar">
       {{ t.mapa.verTodos }}
     </button>
-    <ul v-if="interactivo" class="leyenda" :aria-label="t.mapa.leyenda">
+    <ul v-if="interactivo && leyenda" class="leyenda" :aria-label="t.mapa.leyenda">
       <li v-for="d in dietasPresentes" :key="d" :class="`d-${d}`"><span class="punto"></span>{{ t.dietas[d].corto }}</li>
     </ul>
   </div>
@@ -287,6 +317,20 @@ onBeforeUnmount(() => {
   border: 1px solid var(--linea);
   box-shadow: var(--sombra);
   isolation: isolate;
+}
+.a-pantalla {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+/* Los controles se apartan de los paneles que flotan sobre el mapa */
+:deep(.leaflet-bottom) {
+  bottom: var(--m-abajo);
+  transition: bottom 0.25s ease;
+}
+:deep(.leaflet-right) {
+  right: var(--m-derecha);
 }
 .mapa {
   width: 100%;
@@ -306,8 +350,8 @@ onBeforeUnmount(() => {
   box-shadow: var(--sombra);
 }
 .reencuadrar {
-  top: 12px;
-  right: 12px;
+  top: calc(var(--m-arriba) + 12px);
+  right: calc(var(--m-derecha) + 12px);
   min-height: 36px;
   padding: 0 0.9em;
   font: inherit;
@@ -321,8 +365,9 @@ onBeforeUnmount(() => {
   background: var(--papel);
 }
 .leyenda {
-  left: 12px;
-  bottom: 24px;
+  left: calc(var(--m-izquierda) + 12px);
+  bottom: calc(var(--m-abajo) + 24px);
+  transition: bottom 0.25s ease;
   margin: 0;
   padding: 0.5rem 0.7rem;
   list-style: none;
@@ -348,14 +393,6 @@ onBeforeUnmount(() => {
 /* Teselas de OSM más suaves, para que los marcadores destaquen */
 :deep(.leaflet-tile-pane) {
   filter: saturate(0.7) contrast(0.95) brightness(1.03);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) :deep(.leaflet-tile-pane) {
-    filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(0.85) contrast(0.9);
-  }
-}
-:root[data-theme='dark'] :deep(.leaflet-tile-pane) {
-  filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(0.85) contrast(0.9);
 }
 
 /* Marcadores */
@@ -478,5 +515,17 @@ onBeforeUnmount(() => {
 }
 :deep(.leaflet-control-attribution a) {
   color: var(--tinta-suave);
+}
+</style>
+
+<!-- Sin «scoped»: Vue reescribe «:root[...] :deep(...)» de forma que nunca coincide -->
+<style>
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(0.85) contrast(0.9);
+  }
+}
+:root[data-theme='dark'] .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) saturate(0.55) brightness(0.85) contrast(0.9);
 }
 </style>

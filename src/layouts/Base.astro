@@ -7,8 +7,10 @@ interface Props {
   titulo: string;
   descripcion?: string;
   idioma: Idioma;
+  /** «flotante»: la cabecera flota sobre un mapa a pantalla completa, sin franja propia. */
+  cabecera?: 'normal' | 'flotante';
 }
-const { titulo, idioma } = Astro.props;
+const { titulo, idioma, cabecera = 'normal' } = Astro.props;
 const t = textos(idioma);
 const descripcion = Astro.props.descripcion ?? t.sitio.descripcion;
 const base = import.meta.env.BASE_URL;
@@ -69,7 +71,7 @@ const canonica = absoluta(idioma);
   </head>
   <body>
     <a class="saltar visualmente-oculto" href="#contenido">{t.sitio.saltar}</a>
-    <header class="cabecera">
+    <header class:list={['cabecera', { 'cabecera--flotante': cabecera === 'flotante' }]}>
       <div class="contenedor cabecera-fila">
         <a class="marca" href={raiz} aria-label={t.sitio.inicio}>
           <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
@@ -147,6 +149,54 @@ const canonica = absoluta(idioma);
     background: color-mix(in srgb, var(--granito) 88%, transparent);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--linea);
+  }
+  .cabecera--flotante {
+    position: absolute;
+    left: 0;
+    right: 0;
+    background: none;
+    backdrop-filter: none;
+    border-bottom: 0;
+    /* solo la marca y el menú reciben clics: el resto deja pasar al mapa */
+    pointer-events: none;
+  }
+  .cabecera--flotante .cabecera-fila {
+    max-width: none;
+    height: auto;
+    padding: 12px 16px 0;
+  }
+  .cabecera--flotante .marca,
+  .cabecera--flotante nav {
+    pointer-events: auto;
+    background: var(--papel);
+    border: 1px solid var(--linea);
+    border-radius: 999px;
+    box-shadow: var(--sombra-alta);
+  }
+  .cabecera--flotante .marca {
+    height: 48px;
+    padding: 0 1rem 0 0.6rem;
+    font-size: 1.25rem;
+  }
+  .cabecera--flotante nav {
+    align-items: center;
+    padding: 4px;
+  }
+  .cabecera--flotante .tema {
+    width: 38px;
+    height: 38px;
+  }
+  /* En móvil la cabecera flotante se reduce a la hoja y al menú, para no tapar el mapa */
+  @media (max-width: 719px) {
+    .cabecera--flotante .marca {
+      width: 48px;
+      padding: 0;
+      justify-content: center;
+    }
+    .cabecera--flotante .marca-texto,
+    .cabecera--flotante .solo-ancho {
+      display: none;
+    }
   }
   .cabecera-fila {
     display: flex;
